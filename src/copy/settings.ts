@@ -19,6 +19,13 @@ export const settingsCopy = {
   aboutBody:
     'Nuro is a daily practice app. Science notes cite the studies behind them; tap any badge to read the source.',
   mapCaption: 'A map of your practice, not a scan of your brain.',
+  plus: 'Nuro Plus',
+  plusActive: 'Active',
+  plusFree: 'Free plan. Every habit, the map and weekly targets are included.',
+  seePlus: 'See Nuro Plus',
+  manage: 'Manage subscription',
+  restore: 'Restore purchases',
+  devPlus: 'Plus entitlement (dev)',
   dev: 'Developer',
   devShift: (n: number) => `Clock offset: ${n} days`,
   plusDay: '+1 day',

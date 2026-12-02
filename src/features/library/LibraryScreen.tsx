@@ -4,13 +4,15 @@ import { Linking, StyleSheet, View } from 'react-native';
 
 import { INTERESTS, libraryCopy as c } from '@/copy/learning';
 import { useDbQuery } from '@/data/changes';
-import { contentBatch, savedRepo, thingsRepo } from '@/data/learning';
+import { cardsRepo, contentBatch, savedRepo, thingsRepo } from '@/data/learning';
 import { settingsRepo } from '@/data/settings';
+import { canAddCard } from '@/domain/plus';
 import { pickThree } from '@/domain/things';
 import { today } from '@/domain/time';
 import { featureStates } from '@/domain/unlocks';
 import { appClock } from '@/services/clock';
 import { haptic } from '@/services/haptics';
+import { purchases } from '@/services/purchases';
 import { space } from '@/theme/tokens';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
@@ -119,7 +121,9 @@ export function LibraryScreen() {
                   label={saved ? c.saved : c.save}
                   disabled={saved}
                   onPress={() =>
-                    router.push({ pathname: '/save/[itemId]', params: { itemId: thing.id } })
+                    canAddCard(purchases.hasPlus(), cardsRepo.count())
+                      ? router.push({ pathname: '/save/[itemId]', params: { itemId: thing.id } })
+                      : router.push('/paywall')
                   }
                 />
               </View>

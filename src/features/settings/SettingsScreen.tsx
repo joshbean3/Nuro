@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, Linking, StyleSheet, View } from 'react-native';
 
 import { REMINDER_TIMES, settingsCopy as c } from '@/copy/settings';
 import { useDbVersion } from '@/data/changes';
@@ -10,6 +10,7 @@ import { deleteAllData, settingsRepo } from '@/data/settings';
 import { appClock, devOffsetDays, devShiftDays } from '@/services/clock';
 import { shareExport } from '@/services/exportData';
 import { setHapticsEnabled } from '@/services/haptics';
+import { purchases } from '@/services/purchases';
 import {
   cancelReminders,
   requestReminderPermission,
@@ -30,6 +31,8 @@ export function SettingsScreen() {
       haptics: settingsRepo.get('hapticsEnabled'),
       reminder: settingsRepo.get('reminderEnabled'),
       time: settingsRepo.get('reminderTime'),
+      plus: purchases.hasPlus(),
+      plusDev: settingsRepo.get('plusDev'),
       version,
     }),
     [version],
@@ -113,6 +116,23 @@ export function SettingsScreen() {
 
       <Card>
         <Text variant="label" color="textMuted">
+          {c.plus}
+        </Text>
+        <Text>{s.plus ? c.plusActive : c.plusFree}</Text>
+        {s.plus ? (
+          <Button
+            kind="secondary"
+            label={c.manage}
+            onPress={() => void Linking.openURL('itms-apps://apps.apple.com/account/subscriptions')}
+          />
+        ) : (
+          <Button kind="secondary" label={c.seePlus} onPress={() => router.push('/paywall')} />
+        )}
+        <Button kind="ghost" label={c.restore} onPress={() => void purchases.restore()} />
+      </Card>
+
+      <Card>
+        <Text variant="label" color="textMuted">
           {c.data}
         </Text>
         <Text variant="footnote" color="textMuted">
@@ -150,6 +170,11 @@ export function SettingsScreen() {
           <Text variant="label" color="textMuted">
             {c.dev}
           </Text>
+          <Toggle
+            label={c.devPlus}
+            value={s.plusDev}
+            onChange={(v) => settingsRepo.set('plusDev', v)}
+          />
           <Text>{c.devShift(offset)}</Text>
           <View style={styles.buttons}>
             <Button kind="secondary" label={c.plusDay} onPress={() => shift(1)} />

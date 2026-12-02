@@ -102,3 +102,13 @@ Status values: Proposed, Accepted, Superseded by #N.
 - **Context:** FRAMEWORK §6b leaves edge cases open.
 - **Decision:** One rep per habit per local day counts. A habit created mid-week has its target capped at the days remaining. Paused and archived days are removed from the target; a week where every habit is paused neither extends nor breaks the run. Auto-repair applies only once a week has ended. Earn back needs 3 reps across any habits on Monday to Wednesday of the following week.
 - **Trade-off:** Earn back counts reps across habits rather than per habit, which is more forgiving. Revisit with TestFlight data.
+
+## 018. Purchases behind a seam until RevenueCat is configured
+- **Status:** Accepted, 2026-12-02
+- **Context:** RevenueCat needs an account, App Store Connect products and API keys, and `react-native-purchases` needs a native rebuild. None of that exists yet.
+- **Decision:** All entitlement checks go through `src/services/purchases.ts` (`hasPlus`, `purchase`, `restore`). Today it is a stub: dev builds read a Settings toggle, release builds are always free, and purchase reports "not connected". Gating rules live in `src/domain/plus`. Wiring RevenueCat replaces only the service file.
+- **Trade-off:** The paywall cannot complete a purchase yet. It is honest about that in-app.
+
+## 019. Rescue and Hard Thing interpretations
+- **Status:** Accepted, 2026-12-02
+- **Decision:** A habit needs rescue after 5 days without a rep (FRAMEWORK says "2+ misses", which is ambiguous with weekly targets). "Make it smaller" lowers the weekly target by one until the coach proposes stepping back up; it does not auto-restore. The Hard Thing shows on Today until the weekly count is met; Hard Thing reps grow their theme's branch at 2x but are not habit reps and do not change weekly targets.

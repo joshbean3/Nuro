@@ -13,7 +13,8 @@ export interface PurchasesService {
 }
 
 export const purchases: PurchasesService = {
-  hasPlus: () => settingsRepo.get('plusDev'),
+  /** Dev builds can toggle Plus in Settings; release builds stay free until RevenueCat is wired. */
+  hasPlus: () => (__DEV__ ? settingsRepo.get('plusDev') : false),
   purchase: async () => ({ ok: false, reason: 'not-connected' }),
   restore: async () => settingsRepo.get('plusDev'),
 };
