@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from '@/ui/PlaceholderScreen';
+import { PracticeScreen } from '@/features/practice/PracticeScreen';
 
 export default function PracticeRoute() {
-  return <PlaceholderScreen title="Practice" note="Habits and review sessions land here." />;
+  return <PracticeScreen />;
 }

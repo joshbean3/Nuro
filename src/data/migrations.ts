@@ -40,6 +40,43 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       );
     `,
   },
+  {
+    version: 2,
+    sql: `
+      CREATE TABLE things_done (
+        local_date TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        PRIMARY KEY (local_date, item_id)
+      );
+      CREATE TABLE saved_items (
+        id TEXT PRIMARY KEY,
+        item_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        why TEXT NOT NULL,
+        created_on TEXT NOT NULL
+      );
+      CREATE TABLE cards (
+        id TEXT PRIMARY KEY,
+        source TEXT NOT NULL,
+        source_id TEXT,
+        prompt TEXT NOT NULL,
+        answer TEXT NOT NULL,
+        topic TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        state TEXT NOT NULL,
+        due TEXT NOT NULL
+      );
+      CREATE INDEX cards_due ON cards (due);
+      CREATE TABLE review_logs (
+        id TEXT PRIMARY KEY,
+        card_id TEXT NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+        grade TEXT NOT NULL,
+        was_new INTEGER NOT NULL,
+        reviewed_at TEXT NOT NULL,
+        local_date TEXT NOT NULL
+      );
+    `,
+  },
 ];
 
 export function migrate(d: Db): number {

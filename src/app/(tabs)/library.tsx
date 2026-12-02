@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from '@/ui/PlaceholderScreen';
+import { LibraryScreen } from '@/features/library/LibraryScreen';
 
 export default function LibraryRoute() {
-  return <PlaceholderScreen title="Library" note="Today's 3 Things and saved items land here." />;
+  return <LibraryScreen />;
 }

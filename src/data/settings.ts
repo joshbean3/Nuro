@@ -11,6 +11,8 @@ export interface Settings {
   reminderTime: string;
   /** Dev-only entitlement until RevenueCat is wired (M9). */
   plusDev: boolean;
+  /** Topic chips for 3 Things. */
+  interests: string[];
 }
 
 const DEFAULTS: Settings = {
@@ -20,6 +22,7 @@ const DEFAULTS: Settings = {
   reminderEnabled: false,
   reminderTime: '07:30',
   plusDev: false,
+  interests: [],
 };
 
 export const settingsRepo = {
@@ -34,7 +37,15 @@ export const settingsRepo = {
 };
 
 /** Every table the user owns. Used by export and "delete all data". */
-export const USER_TABLES = ['habit_logs', 'habits', 'settings'];
+export const USER_TABLES = [
+  'review_logs',
+  'cards',
+  'saved_items',
+  'things_done',
+  'habit_logs',
+  'habits',
+  'settings',
+];
 
 export function exportAll(): Record<string, unknown[]> {
   const out: Record<string, unknown[]> = {};
