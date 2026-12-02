@@ -1,8 +1,10 @@
 import { useDbQuery } from '@/data/changes';
 import { habitsRepo, logsRepo } from '@/data/habits';
+import { hardRepo } from '@/data/hardThings';
 import { cardsRepo, contentBatch, savedRepo, thingsRepo } from '@/data/learning';
 import { settingsRepo } from '@/data/settings';
 import { isBackAtIt } from '@/domain/coach';
+import { hardThingDueToday, themeSpec, type HardTheme } from '@/domain/hardThing';
 import { planWeekNumber, summarize, type Habit, type HabitWeek } from '@/domain/habits';
 import { todaysQueue } from '@/domain/review';
 import { pickThree } from '@/domain/things';
@@ -20,11 +22,21 @@ export interface TodayHabit {
 }
 
 export interface TodayExtra {
-  key: 'things' | 'review';
+  key: 'things' | 'review' | 'hard';
   title: string;
   detail: string;
   settled: boolean;
 }
+
+const hardTitle: Record<HardTheme, string> = {
+  stillness: 'Stillness, 10 min',
+  longRead: 'Long read',
+  writeItOut: 'Write it out',
+  learnRep: 'Learn a rep',
+  hardQuestion: 'Ask a hard question',
+  offline: 'Offline block',
+  physicalEdge: 'Physical edge',
+};
 
 export function useToday() {
   return useDbQuery(() => {
@@ -54,6 +66,21 @@ export function useToday() {
       today: date,
     });
     const extras: TodayExtra[] = [];
+    if (states.hardThing.available) {
+      const done = hardRepo.doneDates();
+      const theme = settingsRepo.get('hardTheme') as HardTheme | null;
+      const dueToday = hardThingDueToday(done, settingsRepo.get('hardPerWeek'), date);
+      const doneToday = done.includes(date);
+      if (dueToday || doneToday) {
+        const mins = theme ? themeSpec(theme).minutes : null;
+        extras.push({
+          key: 'hard',
+          title: theme ? hardTitle[theme] : 'Pick your Hard Thing',
+          detail: doneToday ? 'done' : mins ? `${mins} min` : 'today',
+          settled: doneToday,
+        });
+      }
+    }
     if (states.threeThings.available) {
       const picks = pickThree(contentBatch.items, settingsRepo.get('interests'), date);
       const done = thingsRepo

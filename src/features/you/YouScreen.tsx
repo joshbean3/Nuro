@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { youCopy } from '@/copy/you';
 import { useDbVersion } from '@/data/changes';
 import { habitsRepo, logsRepo } from '@/data/habits';
+import { hardRepo } from '@/data/hardThings';
 import { summarize } from '@/domain/habits';
 import { computeMap } from '@/domain/map';
 import { today } from '@/domain/time';
@@ -28,7 +29,7 @@ export function YouScreen() {
     const active = habits.filter((h) => !h.archivedOn);
     const weekById = new Map(summary.current.habits.map((w) => [w.habitId, w]));
     return {
-      map: computeMap(habits, reps, date),
+      map: computeMap(habits, reps, date, hardRepo.asAreaReps()),
       summary,
       rows: active
         .map((habit) => ({ habit, week: weekById.get(habit.id)! }))

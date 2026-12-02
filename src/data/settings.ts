@@ -13,6 +13,8 @@ export interface Settings {
   plusDev: boolean;
   /** Topic chips for 3 Things. */
   interests: string[];
+  hardTheme: string | null;
+  hardPerWeek: number;
 }
 
 const DEFAULTS: Settings = {
@@ -23,6 +25,8 @@ const DEFAULTS: Settings = {
   reminderTime: '07:30',
   plusDev: false,
   interests: [],
+  hardTheme: null,
+  hardPerWeek: 3,
 };
 
 export const settingsRepo = {
@@ -38,6 +42,7 @@ export const settingsRepo = {
 
 /** Every table the user owns. Used by export and "delete all data". */
 export const USER_TABLES = [
+  'hard_things',
   'proposals',
   'coach_checks',
   'srbai_checks',

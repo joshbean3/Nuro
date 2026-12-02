@@ -50,12 +50,25 @@ export function floorFor(lifetimeReps: number): number {
   return Math.min(MAP.maxFloor, 0.1 * Math.log2(1 + lifetimeReps / 4));
 }
 
+/** A rep that isn't tied to a habit (a Hard Thing), placed on an area's branch. */
+export interface AreaRep {
+  area: FocusArea;
+  date: LocalDate;
+  hard: boolean;
+}
+
 export function computeMap(
   habits: readonly Habit[],
-  reps: readonly Rep[],
+  habitReps: readonly Rep[],
   today: LocalDate,
+  extra: readonly AreaRep[] = [],
 ): MapState {
-  const areaOf = new Map(habits.map((h) => [h.id, h.area]));
+  const areaOf = new Map<string, FocusArea>(habits.map((h) => [h.id, h.area]));
+  extra.forEach((e, i) => areaOf.set(`__extra${i}`, e.area));
+  const reps: Rep[] = [
+    ...habitReps,
+    ...extra.map((e, i) => ({ habitId: `__extra${i}`, date: e.date, hard: e.hard })),
+  ];
   const glow = new Map<FocusArea, number>();
   const lifetime = new Map<FocusArea, number>();
   const perDay = new Map<string, number>(); // area|date -> reps counted

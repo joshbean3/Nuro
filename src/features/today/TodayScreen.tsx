@@ -20,8 +20,12 @@ import { ExtraRow } from './ExtraRow';
 import { HabitRow } from './HabitRow';
 import { useToday, type TodayExtra, type TodayHabit } from './useToday';
 
-const EXTRA_ROUTE = { things: '/library', review: '/review' } as const;
-const EXTRA_LABEL = { things: 'Watch · Read · Listen', review: 'Recall' } as const;
+const EXTRA_ROUTE = { things: '/library', review: '/review', hard: '/hard-thing' } as const;
+const EXTRA_LABEL = {
+  things: 'Watch · Read · Listen',
+  review: 'Recall',
+  hard: '1 Hard Thing',
+} as const;
 
 export function TodayScreen() {
   const t = useToday();

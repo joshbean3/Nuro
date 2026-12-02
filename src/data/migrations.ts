@@ -109,6 +109,20 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       );
     `,
   },
+  {
+    version: 4,
+    sql: `
+      CREATE TABLE hard_things (
+        id TEXT PRIMARY KEY,
+        local_date TEXT NOT NULL,
+        theme TEXT NOT NULL,
+        minutes INTEGER,
+        reflection TEXT,
+        done_at TEXT NOT NULL
+      );
+      CREATE INDEX hard_things_date ON hard_things (local_date);
+    `,
+  },
 ];
 
 export function migrate(d: Db): number {

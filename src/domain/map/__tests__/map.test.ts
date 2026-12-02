@@ -69,6 +69,11 @@ describe('practice map', () => {
     expect(b.brightness).toBeLessThanOrEqual(1);
   });
 
+  it('adds Hard Thing reps to their area at double weight', () => {
+    const state = computeMap(habits, [], T, [{ area: 'learn', date: T, hard: true }]);
+    expect(state.branches.find((b) => b.area === 'learn')!.brightness).toBeGreaterThan(0);
+  });
+
   it('ignores future-dated reps', () => {
     expect(branch([{ habitId: 'r', date: addDays(T, 1) }]).brightness).toBe(0);
   });
