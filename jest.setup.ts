@@ -15,3 +15,9 @@ jest.mock('expo-notifications', () => ({
   SchedulableTriggerInputTypes: { DAILY: 'daily' },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
 }));
+// Native-only modules used by Today's 3 boxes.
+jest.mock('react-native-webview', () => ({ WebView: () => null }));
+jest.mock('expo-web-browser', () => ({
+  openBrowserAsync: jest.fn(async () => ({ type: 'opened' })),
+  WebBrowserPresentationStyle: { PAGE_SHEET: 'pageSheet' },
+}));

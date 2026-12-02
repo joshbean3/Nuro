@@ -17,7 +17,7 @@ describe('entry gate and navigation shell', () => {
     habitsRepo.create({ area: 'read', title: '10 pages', weeklyTarget: 4 }, '2024-01-01');
     await renderRouter('./src/app', { initialUrl: '/' });
     expect(screen).toHavePathname('/today');
-    for (const label of ['today', 'practice', 'library', 'you']) {
+    for (const label of ['today', 'habits', 'review', 'you']) {
       expect(screen.getByText(label)).toBeTruthy();
     }
   });

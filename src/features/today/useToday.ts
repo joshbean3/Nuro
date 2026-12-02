@@ -22,7 +22,7 @@ export interface TodayHabit {
 }
 
 export interface TodayExtra {
-  key: 'things' | 'review' | 'hard';
+  key: 'review' | 'hard';
   title: string;
   detail: string;
   settled: boolean;
@@ -81,15 +81,12 @@ export function useToday() {
         });
       }
     }
+    // Today's 3 render as their own section; they count as one small thing until all are done.
+    let thingsSettled = true;
     if (states.threeThings.available) {
       const items = thingsRepo.itemsOn(date);
       const done = thingsRepo.doneOn(date).filter((id) => items.some((i) => i.id === id)).length;
-      extras.push({
-        key: 'things',
-        title: '3 things',
-        detail: items.length ? `${done} of ${items.length}` : 'arriving',
-        settled: items.length > 0 && done >= items.length,
-      });
+      thingsSettled = items.length > 0 && done >= items.length;
     }
     if (states.review.available) {
       const due = todaysQueue(cardsRepo.all(), appClock.now(), cardsRepo.doneToday(date)).length;
@@ -107,7 +104,11 @@ export function useToday() {
       weekNumber: planWeekNumber(all, date),
       items,
       extras,
-      remaining: items.filter((i) => !i.settled).length + extras.filter((e) => !e.settled).length,
+      thingsSettled,
+      remaining:
+        items.filter((i) => !i.settled).length +
+        extras.filter((e) => !e.settled).length +
+        (thingsSettled ? 0 : 1),
       summary,
     };
   });

@@ -8,6 +8,7 @@ import { habitsRepo, logsRepo } from '@/data/habits';
 import { DEFAULT_WEEKLY_TARGET } from '@/domain/habits';
 import { addDays } from '@/domain/time';
 import { useCoach } from '@/features/coach/useCoach';
+import { ThingsSection } from '@/features/things/ThingsSection';
 import { appClock } from '@/services/clock';
 import { haptic } from '@/services/haptics';
 import { color, space } from '@/theme/tokens';
@@ -20,7 +21,7 @@ import { ExtraRow } from './ExtraRow';
 import { HabitRow } from './HabitRow';
 import { useToday, type TodayExtra, type TodayHabit } from './useToday';
 
-const EXTRA_ROUTE = { things: '/library', review: '/review', hard: '/hard-thing' } as const;
+const EXTRA_ROUTE = { review: '/review-session', hard: '/hard-thing' } as const;
 const EXTRA_LABEL = {
   things: 'Watch · Newsletter · Read',
   review: 'Recall',
@@ -84,7 +85,7 @@ export function TodayScreen() {
           <Button label={todayCopy.logNext(next.habit.title)} onPress={() => toggle(next)} />
         ) : nextExtra ? (
           <Button label={`Open: ${nextExtra.title}`} onPress={() => openExtra(nextExtra)} />
-        ) : (
+        ) : !t.thingsSettled ? null : (
           <View style={styles.done}>
             <Text variant="headline" color="accentGlow">
               {todayCopy.doneCta}
@@ -172,6 +173,8 @@ export function TodayScreen() {
       <Text variant="hand" color="textMuted">
         {t.remaining > 0 ? todayCopy.dotsHint : todayCopy.doneNote}
       </Text>
+
+      <ThingsSection />
 
       <View style={styles.stats}>
         {t.summary.lifetimeReps > 0 ? (

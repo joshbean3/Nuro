@@ -54,7 +54,8 @@ describe('Today core loop', () => {
     await fireEvent.press(screen.getByText('Log: 10 pages, on paper'));
     await fireEvent.press(screen.getByText('Log: Sit still, 2 min'));
     expect(screen.getByText('1 small thing today.')).toBeTruthy();
-    expect(screen.getByText('Open: 3 things')).toBeTruthy();
+    // Only Today's 3 remain; they are on the page, so no bottom button.
+    expect(screen.queryByText(/^Log:|^Open:/)).toBeNull();
     expect(screen.getByText('LIFETIME REPS 3')).toBeTruthy();
   });
 
