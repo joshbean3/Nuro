@@ -42,6 +42,7 @@ export const settingsRepo = {
 
 /** Every table the user owns. Used by export and "delete all data". */
 export const USER_TABLES = [
+  'daily_things',
   'hard_things',
   'proposals',
   'coach_checks',

@@ -2,7 +2,8 @@ import { todaysQueue } from '@/domain/review';
 import { fixedClock } from '@/domain/time';
 
 import { setDbForTests } from '../db';
-import { cardsRepo, savedRepo, thingsRepo } from '../learning';
+import { cardsRepo, savedRepo } from '../learning';
+import { thingsRepo } from '../things';
 import { openTestDb } from '../testDb';
 
 beforeEach(() => setDbForTests(openTestDb()));

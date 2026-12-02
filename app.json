@@ -17,7 +17,8 @@
       "expo-sqlite",
       "expo-font",
       "expo-sharing",
-      "expo-splash-screen"
+      "expo-splash-screen",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

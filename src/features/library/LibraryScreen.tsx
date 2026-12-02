@@ -1,73 +1,57 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { INTERESTS, libraryCopy as c } from '@/copy/learning';
+import { INTERESTS } from '@/copy/learning';
+import { thingsCopy as c } from '@/copy/things';
 import { useDbQuery } from '@/data/changes';
-import { cardsRepo, contentBatch, savedRepo, thingsRepo } from '@/data/learning';
+import { cardsRepo, savedRepo } from '@/data/learning';
 import { settingsRepo } from '@/data/settings';
+import { thingsRepo } from '@/data/things';
 import { canAddCard } from '@/domain/plus';
-import { pickThree } from '@/domain/things';
+import { THING_KINDS, type ThingItem, type ThingKind } from '@/domain/things/contract';
 import { today } from '@/domain/time';
-import { featureStates } from '@/domain/unlocks';
 import { appClock } from '@/services/clock';
+import { ensureTodaysThings, useCurationStatus } from '@/services/curation';
 import { haptic } from '@/services/haptics';
 import { purchases } from '@/services/purchases';
-import { space } from '@/theme/tokens';
+import { color, radius, space } from '@/theme/tokens';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { Chips } from '@/ui/Chips';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 
+import { ArticleBox } from './boxes/ArticleBox';
+import { NewsletterBox } from './boxes/NewsletterBox';
+import { VideoBox } from './boxes/VideoBox';
+
 export function useLibrary() {
   return useDbQuery(() => {
     const date = today(appClock);
-    const interests = settingsRepo.get('interests');
-    const states = featureStates({
-      installedOn: settingsRepo.get('installedOn'),
-      firstSaveOn: savedRepo.firstSaveOn(),
-      today: date,
-    });
-    const picks = pickThree(contentBatch.items, interests, date);
-    const done = thingsRepo.doneOn(date);
     return {
       date,
-      interests,
-      available: states.threeThings.available,
-      picks,
-      done,
+      items: thingsRepo.itemsOn(date),
+      done: thingsRepo.doneOn(date),
       saved: savedRepo.all(),
+      interests: settingsRepo.get('interests'),
     };
   });
 }
 
+const BOX: Record<ThingKind, (p: { item: ThingItem }) => React.JSX.Element> = {
+  video: VideoBox,
+  newsletter: NewsletterBox,
+  article: ArticleBox,
+};
+
 export function LibraryScreen() {
   const m = useLibrary();
-  const label = INTERESTS.reduce<Record<string, string>>(
-    (a, i) => ({ ...a, [i.value]: i.label }),
-    {},
-  );
-
-  if (!m.available) {
-    return (
-      <Screen>
-        <Text variant="label" color="textMuted">
-          {c.label}
-        </Text>
-        <Text variant="largeTitle">{c.title}</Text>
-        <Card>
-          <Text color="textMuted">{c.arrives}</Text>
-        </Card>
-      </Screen>
-    );
-  }
-
-  if (m.interests.length === 0) {
-    return <InterestPicker />;
-  }
-
-  const allDone = m.picks.every((p) => m.done.includes(p.thing.id));
+  const status = useCurationStatus((s) => s.status);
+  const [tuning, setTuning] = useState(false);
+  const byKind = new Map(m.items.map((i) => [i.kind, i]));
+  const allDone =
+    m.items.length === THING_KINDS.length && m.items.every((i) => m.done.includes(i.id));
 
   return (
     <Screen>
@@ -77,40 +61,72 @@ export function LibraryScreen() {
       <Text variant="largeTitle" accessibilityRole="header">
         {allDone ? c.doneAll : c.title}
       </Text>
-      {m.picks.map(({ thing, matched }) => {
-        const done = m.done.includes(thing.id);
-        const saved = savedRepo.isSaved(thing.id);
+      <View style={styles.row}>
+        <Text variant="footnote" color="textMuted" style={styles.flex}>
+          {c.curatorNote}
+        </Text>
+        <Button kind="ghost" label={c.tune} onPress={() => setTuning(!tuning)} />
+      </View>
+
+      {tuning ? (
+        <Card>
+          <Text variant="headline">{c.tuneTitle}</Text>
+          <Text variant="footnote" color="textMuted">
+            {c.tuneBody}
+          </Text>
+          <Chips
+            options={INTERESTS}
+            selected={m.interests}
+            onToggle={(v) =>
+              settingsRepo.set(
+                'interests',
+                m.interests.includes(v) ? m.interests.filter((x) => x !== v) : [...m.interests, v],
+              )
+            }
+          />
+          <Button kind="secondary" label={c.tuneDone} onPress={() => setTuning(false)} />
+        </Card>
+      ) : null}
+
+      {status === 'unconfigured' && m.items.length === 0 ? (
+        <Card>
+          <Text color="textMuted">{c.unconfigured}</Text>
+        </Card>
+      ) : null}
+
+      {THING_KINDS.map((kind) => {
+        const item = byKind.get(kind);
+        if (!item)
+          return (
+            <EmptySlot
+              key={kind}
+              kind={kind}
+              loading={status === 'loading'}
+              hideRetry={status === 'unconfigured'}
+            />
+          );
+        const Box = BOX[kind];
+        const done = m.done.includes(item.id);
+        const saved = savedRepo.isSaved(item.id);
         return (
-          <Card key={thing.id} style={done ? styles.dim : undefined}>
+          <View key={kind} style={[styles.slot, done && styles.dim]}>
             <Text variant="label" color="accentGlow">
-              {`${c.kind[thing.kind]} · ${c.minutes(thing.minutes)} · ${c.evidence[thing.evidence]}${
-                thing.sample ? ` · ${c.sample}` : ''
-              }`}
+              {c.kind[kind]}
             </Text>
-            <Text variant="title2">{thing.title}</Text>
-            <Text variant="footnote" color="textMuted">
-              {thing.source}
-            </Text>
-            <Text variant="hand" color="textMuted">
-              {c.why(matched ? (label[matched] ?? matched).toLowerCase() : null)}
-            </Text>
+            <Box item={item} />
+            {item.why ? (
+              <Text variant="hand" color="textMuted">
+                {item.why}
+              </Text>
+            ) : null}
             <View style={styles.row}>
-              {thing.url ? (
-                <View style={styles.flex}>
-                  <Button
-                    kind="secondary"
-                    label={c.open}
-                    onPress={() => void Linking.openURL(thing.url!)}
-                  />
-                </View>
-              ) : null}
               <View style={styles.flex}>
                 <Button
-                  kind={done ? 'ghost' : 'primary'}
-                  label={done ? '✓' : c.done}
+                  kind={done ? 'ghost' : 'secondary'}
+                  label={done ? c.doneMark : c.done}
                   disabled={done}
                   onPress={() => {
-                    thingsRepo.markDone(thing.id, m.date);
+                    thingsRepo.markDone(item.id, m.date);
                     haptic('thingDone');
                   }}
                 />
@@ -122,18 +138,20 @@ export function LibraryScreen() {
                   disabled={saved}
                   onPress={() =>
                     canAddCard(purchases.hasPlus(), cardsRepo.count())
-                      ? router.push({ pathname: '/save/[itemId]', params: { itemId: thing.id } })
+                      ? router.push({ pathname: '/save/[itemId]', params: { itemId: item.id } })
                       : router.push('/paywall')
                   }
                 />
               </View>
             </View>
-          </Card>
+          </View>
         );
       })}
+
       <Text variant="hand" color="textMuted">
         {c.cap}
       </Text>
+
       {m.saved.length ? (
         <>
           <Text variant="label" color="textMuted">
@@ -153,47 +171,57 @@ export function LibraryScreen() {
   );
 }
 
-function InterestPicker() {
-  const picked = useDbQuery(() => settingsRepo.get('interests'));
-  return (
-    <InterestPickerView
-      initial={picked}
-      onDone={(list) => {
-        settingsRepo.set('interests', list);
-        haptic('select');
-      }}
-    />
-  );
-}
-
-function InterestPickerView({
-  initial,
-  onDone,
+function EmptySlot({
+  kind,
+  loading,
+  hideRetry,
 }: {
-  initial: string[];
-  onDone: (l: string[]) => void;
+  kind: ThingKind;
+  loading: boolean;
+  hideRetry: boolean;
 }) {
-  const [list, setList] = useState<string[]>(initial);
   return (
-    <Screen
-      footer={
-        <Button label={c.pickCta} disabled={list.length === 0} onPress={() => onDone(list)} />
-      }
-    >
-      <Text variant="largeTitle">{c.pickTitle}</Text>
-      <Text color="textMuted">{c.pickBody}</Text>
-      <Chips
-        options={INTERESTS}
-        selected={list}
-        onToggle={(v) => setList(list.includes(v) ? list.filter((x) => x !== v) : [...list, v])}
-      />
-    </Screen>
+    <View style={styles.slot}>
+      <Text variant="label" color="accentGlow">
+        {c.kind[kind]}
+      </Text>
+      <View
+        style={[styles.placeholder, kind === 'video' && styles.placeholderVideo]}
+        accessible
+        accessibilityLabel={loading ? c.loading : c.missing(kind)}
+      >
+        <Text variant="callout" color="textMuted" style={styles.center}>
+          {loading ? c.loading : c.missing(kind)}
+        </Text>
+        {!loading && !hideRetry ? (
+          <Button
+            kind="ghost"
+            label={c.retry}
+            onPress={() => void ensureTodaysThings({ force: true })}
+          />
+        ) : null}
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  slot: { gap: space.sm, marginTop: space.sm },
   dim: { opacity: 0.6 },
-  row: { flexDirection: 'row', gap: space.sm, marginTop: space.sm },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   flex: { flex: 1 },
+  center: { textAlign: 'center' },
+  placeholder: {
+    minHeight: 140,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: color.line,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: space.lg,
+    gap: space.sm,
+  },
+  placeholderVideo: { aspectRatio: 16 / 9, minHeight: undefined },
   saved: { gap: 2, paddingVertical: space.xs },
 });

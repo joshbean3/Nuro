@@ -18,7 +18,7 @@ Updated: 2026-12-02. State: **first-pass product** (M0 to M10 built and running 
 `pnpm check`: typecheck, lint (architecture rules), Prettier, study library validation, copy rules, 99 Jest tests. CI runs the same on every PR.
 
 ## Known gaps (in priority order)
-1. **3 Things content is a sample batch.** Needs human curation (real, opened-and-checked links) before testers see it.
+1. **3 Things curator not yet run with a real model call or deployed.** Pipeline, guardrails and live link verification are tested (and exercised against the live web in fixture mode). Needs an Anthropic API key for a live run, then a Supabase project to deploy (docs/BACKEND.md). Add per-device rate limiting and spend alerts before launch.
 2. **9 studies still `verify: true`** (NP14, NP21, NP26, NP27, HB15, FA27, FA28, DG05, DG06). NP27 gates the Hard Thing effort bars.
 3. **Purchases are stubbed** (DECISIONS 018). Needs App Store Connect products, RevenueCat account and keys, `react-native-purchases`, and a native rebuild.
 4. **Form check shows the current week**; it should summarize the last completed week when run early in a week.

@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
 
 import { saveCopy as c } from '@/copy/learning';
-import { contentBatch, savedRepo } from '@/data/learning';
+import { savedRepo } from '@/data/learning';
+import { thingsRepo } from '@/data/things';
 import { appClock } from '@/services/clock';
 import { haptic } from '@/services/haptics';
 import { color, radius, space, type } from '@/theme/tokens';
@@ -13,7 +14,7 @@ import { Text } from '@/ui/Text';
 
 /** Saving requires one sentence in the user's own words. The AI never writes this (CLAUDE.md). */
 export function SaveSheet({ itemId }: { itemId: string }) {
-  const thing = contentBatch.items.find((t) => t.id === itemId);
+  const thing = thingsRepo.find(itemId);
   const [why, setWhy] = useState('');
   const ok = why.trim().split(/\s+/).filter(Boolean).length >= 3;
   if (!thing) return null;

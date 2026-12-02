@@ -1,27 +1,11 @@
-import raw from '../../data/content/three-things.json';
-
 import { grade, newCardState, type CardState, type ReviewCard, type ReviewGrade } from '@/domain/review';
-import type { Thing } from '@/domain/things';
+import type { ThingItem } from '@/domain/things/contract';
 import type { Clock, LocalDate } from '@/domain/time';
 import { today } from '@/domain/time';
 
 import { notifyChange } from './changes';
 import { db } from './db';
 import { newId } from './ids';
-
-export const contentBatch = raw as { batch: string; items: Thing[] };
-
-export const thingsRepo = {
-  doneOn(date: LocalDate): string[] {
-    return db()
-      .all<{ item_id: string }>('SELECT item_id FROM things_done WHERE local_date = ?', [date])
-      .map((r) => r.item_id);
-  },
-  markDone(itemId: string, date: LocalDate): void {
-    db().run('INSERT OR IGNORE INTO things_done (local_date, item_id) VALUES (?, ?)', [date, itemId]);
-    notifyChange();
-  },
-};
 
 type CardRow = { id: string; prompt: string; answer: string; topic: string; created_at: string; state: string };
 
@@ -49,7 +33,7 @@ export const savedRepo = {
     return !!db().get('SELECT 1 FROM saved_items WHERE item_id = ?', [itemId]);
   },
   /** Save with a one-sentence "why". The why becomes a review card in the user's own words. */
-  save(thing: Pick<Thing, 'id' | 'title' | 'topics'>, why: string, clock: Clock): void {
+  save(thing: Pick<ThingItem, 'id' | 'title' | 'topics'>, why: string, clock: Clock): void {
     const now = clock.now();
     const date = today(clock);
     db().transaction(() => {

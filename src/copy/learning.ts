@@ -1,34 +1,3 @@
-import type { EvidenceLabel, ThingKind } from '@/domain/things';
-
-export const libraryCopy = {
-  label: "Today's 3",
-  title: '3 things worth your attention.',
-  cap: 'Three a day. That is the whole feed.',
-  arrives: 'Your first 3 Things arrive tomorrow.',
-  pickTitle: 'What are you curious about?',
-  pickBody: 'Pick a few. One pick a day stays just outside these, to keep it fresh.',
-  pickCta: 'Show my 3',
-  kind: { watch: 'Watch', read: 'Read', listen: 'Listen' } as Record<ThingKind, string>,
-  evidence: {
-    'meta-analysis': 'Meta-analysis',
-    rct: 'RCT',
-    observational: 'Observational',
-    preprint: 'Preprint',
-    essay: 'Essay',
-    talk: 'Talk',
-  } as Record<EvidenceLabel, string>,
-  why: (topic: string | null) =>
-    topic ? `Because you picked ${topic}.` : 'A little outside your picks, on purpose.',
-  sample: 'Sample pick',
-  open: 'Open',
-  done: 'Mark done',
-  save: 'Save',
-  saved: 'Saved',
-  doneAll: 'Done for today. Back tomorrow.',
-  savedTitle: 'Saved',
-  minutes: (n: number) => `${n} min`,
-};
-
 export const INTERESTS = [
   { value: 'learning', label: 'Learning' },
   { value: 'focus', label: 'Focus' },

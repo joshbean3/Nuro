@@ -22,7 +22,7 @@ import { useToday, type TodayExtra, type TodayHabit } from './useToday';
 
 const EXTRA_ROUTE = { things: '/library', review: '/review', hard: '/hard-thing' } as const;
 const EXTRA_LABEL = {
-  things: 'Watch · Read · Listen',
+  things: 'Watch · Newsletter · Read',
   review: 'Recall',
   hard: '1 Hard Thing',
 } as const;
