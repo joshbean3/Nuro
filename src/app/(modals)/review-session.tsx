@@ -1,4 +1,4 @@
-import { ReviewSession } from '@/features/practice/ReviewSession';
+import { ReviewSession } from '@/features/review/ReviewSession';
 
 export default function ReviewRoute() {
   return <ReviewSession />;

@@ -3,6 +3,10 @@ import type { ThingKind } from '@/domain/things/contract';
 /** 3 Things copy (FRAMEWORK §9). */
 export const thingsCopy = {
   label: "Today's 3",
+  pageSub: 'One video, one newsletter post, one article. Tap one to open it.',
+  expand: 'Show',
+  collapse: 'Hide',
+  openHint: 'Opens the full item',
   title: '3 things worth your attention.',
   doneAll: 'Done for today. Back tomorrow.',
   cap: 'Three a day. That is the whole feed.',

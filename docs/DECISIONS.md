@@ -122,3 +122,8 @@ Status values: Proposed, Accepted, Superseded by #N.
   - Guardrails in four layers: prompt rules, search-level domain blocklist, server validation (host/kind match, unsafe-term screen, length limits), and live link verification (YouTube oEmbed; page fetch with paywall-marker check). Unverifiable picks are dropped, never shown.
   - "Ping on open" is implemented as: on every app open, fetch only if today's 3 are not already cached on the device. Caching per day (device) and per day plus interest set (server) keeps the 3 stable through the day, keeps "done for today" meaningful, and avoids paying for a web-research run on every open.
 - **Trade-off:** Opening the app the first time each day can take tens of seconds while research runs; the Library shows a loading state and the sample batch covers failures. Cost scales with distinct interest sets per day, not with opens.
+
+## 021. Today's 3 on Today; Practice split into Habits and Review
+- **Status:** Accepted, 2026-12-02 (owner request)
+- **Decision:** Today's 3 render on Today as a one-open-at-a-time accordion of three compact boxes, so all three are visible without scrolling past them; expanding shows the full item. Tabs are Today, 3 Things, Habits, Review, You: Today's 3 appear both on Today and on their own tab, rendered by one shared component reading the same data, so state stays in sync. Tune topics lives in the Today's 3 section; saved items live in Review, where they become recall cards. Visual styling stays minimal because the UI and branding will be redone; the structure and behavior are what this decision fixes.
+- **Trade-off:** Today gets longer. The accordion keeps the collapsed footprint to three short rows.

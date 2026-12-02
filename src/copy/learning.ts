@@ -19,6 +19,10 @@ export const saveCopy = {
 
 export const reviewCopy = {
   title: 'Review',
+  sub: 'Recall what you saved, a few cards a day.',
+  savedTitle: 'Saved',
+  noSaved:
+    "Nothing saved yet. Save one of Today's 3 with a sentence on why, and it comes back here as a recall card.",
   count: (n: number) => (n === 1 ? '1 card' : `${n} cards`),
   start: (n: number) => `Start review (${n === 1 ? '1 card' : `${n} cards`})`,
   arrives: 'Review arrives after your first save.',
@@ -33,9 +37,8 @@ export const reviewCopy = {
 };
 
 export const practiceCopy = {
-  title: 'Practice',
-  habits: 'Habits',
-  review: 'Review',
+  title: 'Habits',
+  sub: 'Your plan. Tap a habit to change its target, pause it, or retire it.',
   add: 'Add a habit',
   max: 'Three habits at once is the limit while they are building.',
   edit: 'Edit',

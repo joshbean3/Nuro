@@ -124,21 +124,23 @@ Moved out of onboarding (to their unlock moment, Section 4c): Hard Thing theme a
 ### 4b. Navigation
 
 ```
-Tab bar (4): Today | Practice | Library | You
-Today    : weekly progress, today's items (Stem layout), coach card on check-in day, "Done for today"
-Practice : Habits / Review segmented control, habit detail, edit habit, Hard Thing, review session
-Library  : Today's 3 Things, saved items
-You      : practice map, lifetime reps, weeks on target, settings, subscription
-Modals   : onboarding, paywall, permission primers, coach form check, rescue flow, celebrations
+Tab bar (5): Today | 3 Things | Habits | Review | You
+Today    : weekly progress, today's habits (Stem layout), Today's 3 (accordion), Hard Thing and Review rows,
+           coach card on check-in day, "Done for today"
+3 Things : Today's 3 on their own page (same accordion and data as on Today), Tune topics, done-for-today
+Habits : habit list with weekly progress, add habit, habit detail and edit
+Review : today's review queue and session entry, saved items (they become recall cards)
+You    : practice map, lifetime reps, weeks on target, settings, subscription
+Modals : onboarding, paywall, permission primers, coach form check, rescue flow, review session, save-with-why, Hard Thing
 ```
-Expo Router: `app/(tabs)/today.tsx` etc.; modals in `app/(modals)/`.
+Expo Router: `src/app/(tabs)/today.tsx` etc.; modals in `src/app/(modals)/`. (v0.2 change, 2026-12-02: Practice split into Habits and Review; Today's 3 shown both on Today and on their own 3 Things tab; saved items moved to Review.)
 
 ### 4c. Unlocks by tenure
 
 | When | Unlocks | First-open step |
 |---|---|---|
 | Day 1 | Today, habits, practice map | (onboarding) |
-| Day 1 | 3 Things | None. Interests are optional and tunable in Library [CU01] |
+| Day 1 | 3 Things | None. Interests are optional and tunable from Today's 3 [CU01] |
 | First saved item | Review | One-line intro to type-before-reveal [SR07] |
 | End of week 1 | Coach form check | Meet the coach; pick check-in day; journal consent toggles |
 | Week 2 | Hard Thing | Effort card (demand line [NP13] + three bars [NP27, animal, ships only once verified]); pick a theme |
@@ -270,9 +272,9 @@ How a day's 3 are chosen:
 6. If the function is unreachable or a kind has no verified candidate, that slot falls back to the bundled sample batch, clearly labeled.
 7. AI writes only the one-line "why this for you". It never writes or summarizes the content itself. No AI-written articles.
 
-Interests: the 3 work without any picks (broad defaults). Library offers "Tune topics" to set interests at any time.
+Interests: the 3 work without any picks (broad defaults). The Today's 3 section offers "Tune topics" to set interests at any time.
 
-Display: three distinct embedded boxes. The video plays inline (YouTube embed). Newsletter and article boxes show the publication, title, description and image, and open in an in-app reader (no leaving the app).
+Display: on Today and on the 3 Things tab (same component and data), as an accordion of three compact boxes so all three are visible at once (kind, title, source, length, done mark). Tapping one expands it to the full thing: the video plays inline (YouTube embed); newsletter and article expand to the publication, title, description and image, with Read opening the in-app reader (no leaving the app). One box open at a time.
 
 Always: saving an item requires one sentence, "why I saved this," which becomes a review card.
 
