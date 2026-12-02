@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+coverage/
+docs/
+design/
+data/
+*.md

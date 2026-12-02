@@ -2,7 +2,7 @@
 
 A daily mental workout built on neuroplasticity. Small habits, one Hard Thing, 3 curated things, spaced review, a weekly coach, and a practice map that grows and fades. Under 10 minutes a day.
 
-**Status:** pre-build. Spec v0.2 and engineering plan are done. Next milestone: M0 (repo and tooling).
+**Status:** M0 (repo and tooling) in progress. App shell with 4 tabs runs; no features yet.
 
 ## Docs
 
@@ -22,16 +22,30 @@ Expo (React Native, TypeScript), Expo Router, SQLite (Drizzle), Skia, `ts-fsrs`,
 
 ## Getting started
 
-Not yet runnable. M0 adds the app scaffold and these commands:
+Requires Node 22, pnpm 10, Xcode with an iOS simulator.
 
 ```bash
 pnpm install
 ```
 
+Build and run the development app on the simulator (first build takes several minutes):
+
 ```bash
 pnpm ios
 ```
 
+After the first build, start the dev server only:
+
 ```bash
-pnpm test
+pnpm start
 ```
+
+Run every check CI runs (typecheck, lint, format, tests):
+
+```bash
+pnpm check
+```
+
+## Troubleshooting
+
+- `pod install` fails with "CocoaPods requires your terminal to be using UTF-8 encoding": add `export LANG=en_US.UTF-8` to your shell profile, then run `pnpm ios` again.

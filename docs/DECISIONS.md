@@ -84,3 +84,9 @@ Status values: Proposed, Accepted, Superseded by #N.
 - **Context:** About 470 MB of reference screenshots (Oura, Open, TIDE, pillowtalk, Fabulous, Life Reset) made git unusably slow, especially from an iCloud-synced folder.
 - **Decision:** The repo holds only the Nuro concept boards (`design/concepts/`). Reference screenshots stay outside git, in the original Desktop folder. Findings from them are summarized in `docs/PRODUCT_BRIEF.md` Section 6.
 - **Trade-off:** The references aren't versioned or available on other machines. Acceptable: they are third-party screenshots for inspiration, not project source.
+
+## 015. Expo SDK 58 conventions and ESLint 9
+- **Status:** Accepted, 2026-12-02
+- **Context:** M0 scaffolded on Expo SDK 58. Some SDK 58 conventions differ from the original plan, and the newest ESLint (10) breaks `eslint-plugin-react`, which `eslint-config-expo` depends on.
+- **Decision:** Routes live in `src/app/` (the SDK 55+ default). Config stays in `app.json` until M4 needs environment variants. ESLint is pinned to `^9` until `eslint-plugin-react` supports 10. Router tests use the async `renderRouter` from `expo-router/testing-library` (RNTL 14+, Jest 30).
+- **Trade-off:** One major version behind on ESLint. Revisit when `eslint-plugin-react` lists ESLint 10 as a peer.

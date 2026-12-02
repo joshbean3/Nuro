@@ -31,8 +31,16 @@ Expo (React Native, TypeScript), Expo Router, SQLite local-first (Drizzle), Supa
 - `expo-haptics` is imported only in `src/services/haptics.ts`. No raw colors or font sizes outside `src/theme/`.
 - Never put secrets in the app or in git.
 - Branches: `m<N>/<slice>`. Conventional Commits. Each PR meets the definition of done in ENGINEERING_PLAN.md §4d.
-- Before finishing a session: `pnpm typecheck && pnpm lint && pnpm test` pass, and the milestone checklist is updated.
+- Before finishing a session: `pnpm check` passes, and the milestone checklist is updated.
 - Any hard-to-reverse choice gets an entry in `docs/DECISIONS.md`. If code must differ from the spec, update FRAMEWORK.md in the same change.
+
+## Expo specifics
+- Expo SDK 58. Expo changes between SDKs: check the versioned docs (https://docs.expo.dev/versions/v58.0.0/ and https://docs.expo.dev/llms.txt) instead of relying on memory.
+- Add packages with `pnpm expo install <pkg>` so versions match the SDK. Run `pnpm expo-doctor` when dependencies look off.
+- Routes live in `src/app/`. Only route files go there; everything else lives elsewhere in `src/`.
+- `ios/` and `android/` are generated (Continuous Native Generation) and gitignored. Configure native behavior via `app.json` and config plugins, never by hand.
+- Native modules need a development build: `pnpm ios` (runs `expo run:ios`).
+- One command checks everything: `pnpm check` (typecheck, lint, format, test).
 
 ## Copy style
 Plain, short, direct. No em dashes. No hype words (rewire, unlock, supercharge, boost). Mechanism in one line, then the study badge.
