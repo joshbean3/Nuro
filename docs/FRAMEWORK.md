@@ -124,15 +124,16 @@ Moved out of onboarding (to their unlock moment, Section 4c): Hard Thing theme a
 ### 4b. Navigation
 
 ```
-Tab bar (4): Today | Habits | Review | You
-Today  : weekly progress, today's habits (Stem layout), Today's 3 (accordion), Hard Thing and Review rows,
-         coach card on check-in day, "Done for today"
+Tab bar (5): Today | 3 Things | Habits | Review | You
+Today    : weekly progress, today's habits (Stem layout), Today's 3 (accordion), Hard Thing and Review rows,
+           coach card on check-in day, "Done for today"
+3 Things : Today's 3 on their own page (same accordion and data as on Today), Tune topics, done-for-today
 Habits : habit list with weekly progress, add habit, habit detail and edit
 Review : today's review queue and session entry, saved items (they become recall cards)
 You    : practice map, lifetime reps, weeks on target, settings, subscription
 Modals : onboarding, paywall, permission primers, coach form check, rescue flow, review session, save-with-why, Hard Thing
 ```
-Expo Router: `src/app/(tabs)/today.tsx` etc.; modals in `src/app/(modals)/`. (v0.2 change, 2026-12-02: Practice split into Habits and Review; the Library tab was removed because Today's 3 now live on Today.)
+Expo Router: `src/app/(tabs)/today.tsx` etc.; modals in `src/app/(modals)/`. (v0.2 change, 2026-12-02: Practice split into Habits and Review; Today's 3 shown both on Today and on their own 3 Things tab; saved items moved to Review.)
 
 ### 4c. Unlocks by tenure
 
@@ -273,7 +274,7 @@ How a day's 3 are chosen:
 
 Interests: the 3 work without any picks (broad defaults). The Today's 3 section offers "Tune topics" to set interests at any time.
 
-Display: on Today, as an accordion of three compact boxes so all three are visible at once (kind, title, source, length, done mark). Tapping one expands it to the full thing: the video plays inline (YouTube embed); newsletter and article expand to the publication, title, description and image, with Read opening the in-app reader (no leaving the app). One box open at a time.
+Display: on Today and on the 3 Things tab (same component and data), as an accordion of three compact boxes so all three are visible at once (kind, title, source, length, done mark). Tapping one expands it to the full thing: the video plays inline (YouTube embed); newsletter and article expand to the publication, title, description and image, with Read opening the in-app reader (no leaving the app). One box open at a time.
 
 Always: saving an item requires one sentence, "why I saved this," which becomes a review card.
 

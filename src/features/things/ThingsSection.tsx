@@ -47,7 +47,7 @@ export function useThings() {
  * Today's 3 on the Today screen (FRAMEWORK §9, DECISIONS 021): three compact boxes, all visible
  * at once; tapping one expands it to the full item. One open at a time.
  */
-export function ThingsSection() {
+export function ThingsSection({ showLabel = true }: { showLabel?: boolean }) {
   const m = useThings();
   const status = useCurationStatus((s) => s.status);
   const [open, setOpen] = useState<ThingKind | null>(null);
@@ -62,9 +62,13 @@ export function ThingsSection() {
   return (
     <View style={styles.section}>
       <View style={styles.header}>
-        <Text variant="label" color="textMuted" accessibilityRole="header">
-          {c.label}
-        </Text>
+        {showLabel ? (
+          <Text variant="label" color="textMuted" accessibilityRole="header">
+            {c.label}
+          </Text>
+        ) : (
+          <View />
+        )}
         <Button kind="ghost" label={c.tune} onPress={() => setTuning(!tuning)} />
       </View>
 

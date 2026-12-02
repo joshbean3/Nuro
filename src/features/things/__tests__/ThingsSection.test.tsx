@@ -6,6 +6,7 @@ import type { ThingItem } from '@/domain/things/contract';
 import { today } from '@/domain/time';
 import { appClock } from '@/services/clock';
 
+import { ThingsScreen } from '../ThingsScreen';
 import { ThingsSection } from '../ThingsSection';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
@@ -65,5 +66,14 @@ describe("Today's 3 accordion", () => {
     await fireEvent.press(screen.getByLabelText(/^Watch: A talk/));
     await fireEvent.press(screen.getByText('Mark done'));
     expect(thingsRepo.doneOn(today(appClock))).toEqual(['id-video']);
+  });
+});
+
+describe('3 Things tab', () => {
+  it('shows the same three boxes on their own page', async () => {
+    await render(<ThingsScreen />);
+    expect(screen.getByText('3 things worth your attention.')).toBeTruthy();
+    for (const title of ['A talk', 'A post', 'An essay'])
+      expect(screen.getByText(title)).toBeTruthy();
   });
 });

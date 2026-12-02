@@ -125,5 +125,5 @@ Status values: Proposed, Accepted, Superseded by #N.
 
 ## 021. Today's 3 on Today; Practice split into Habits and Review
 - **Status:** Accepted, 2026-12-02 (owner request)
-- **Decision:** Today's 3 render on Today as a one-open-at-a-time accordion of three compact boxes, so all three are visible without scrolling past them; expanding shows the full item. Tabs are Today, Habits, Review, You. The Library tab is removed: Tune topics lives in the Today's 3 section and saved items live in Review, where they become recall cards. Visual styling stays minimal because the UI and branding will be redone; the structure and behavior are what this decision fixes.
+- **Decision:** Today's 3 render on Today as a one-open-at-a-time accordion of three compact boxes, so all three are visible without scrolling past them; expanding shows the full item. Tabs are Today, 3 Things, Habits, Review, You: Today's 3 appear both on Today and on their own tab, rendered by one shared component reading the same data, so state stays in sync. Tune topics lives in the Today's 3 section; saved items live in Review, where they become recall cards. Visual styling stays minimal because the UI and branding will be redone; the structure and behavior are what this decision fixes.
 - **Trade-off:** Today gets longer. The accordion keeps the collapsed footprint to three short rows.
