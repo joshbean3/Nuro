@@ -1,13 +1,13 @@
 import { useDbQuery } from '@/data/changes';
 import { habitsRepo, logsRepo } from '@/data/habits';
 import { hardRepo } from '@/data/hardThings';
-import { cardsRepo, contentBatch, savedRepo, thingsRepo } from '@/data/learning';
+import { cardsRepo, savedRepo } from '@/data/learning';
+import { thingsRepo } from '@/data/things';
 import { settingsRepo } from '@/data/settings';
 import { isBackAtIt } from '@/domain/coach';
 import { hardThingDueToday, themeSpec, type HardTheme } from '@/domain/hardThing';
 import { planWeekNumber, summarize, type Habit, type HabitWeek } from '@/domain/habits';
 import { todaysQueue } from '@/domain/review';
-import { pickThree } from '@/domain/things';
 import { today, weekdayName } from '@/domain/time';
 import { featureStates } from '@/domain/unlocks';
 import { appClock } from '@/services/clock';
@@ -82,15 +82,13 @@ export function useToday() {
       }
     }
     if (states.threeThings.available) {
-      const picks = pickThree(contentBatch.items, settingsRepo.get('interests'), date);
-      const done = thingsRepo
-        .doneOn(date)
-        .filter((id) => picks.some((p) => p.thing.id === id)).length;
+      const items = thingsRepo.itemsOn(date);
+      const done = thingsRepo.doneOn(date).filter((id) => items.some((i) => i.id === id)).length;
       extras.push({
         key: 'things',
         title: '3 things',
-        detail: `${done} of ${picks.length}`,
-        settled: done >= picks.length,
+        detail: items.length ? `${done} of ${items.length}` : 'arriving',
+        settled: items.length > 0 && done >= items.length,
       });
     }
     if (states.review.available) {

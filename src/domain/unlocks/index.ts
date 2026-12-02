@@ -22,7 +22,7 @@ export function featureStates(i: UnlockInput): Record<Feature, FeatureState> {
   const start = i.installedOn ?? i.today;
   const byDate = (d: LocalDate): FeatureState => ({ available: i.today >= d, arrivesOn: d });
   return {
-    threeThings: byDate(addDays(start, 1)),
+    threeThings: byDate(start), // day 1 (DECISIONS 020)
     review: { available: i.firstSaveOn !== null, arrivesOn: null },
     coach: byDate(addDays(start, 7)),
     hardThing: byDate(addDays(start, 7)),

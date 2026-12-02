@@ -1,0 +1,59 @@
+{
+  "note": "DEV ONLY. Stands in for the model's research when CURATION_FIXTURE=1, so the real guardrails and live link verification can be exercised without an API key. Wrong or dead links here are expected to be rejected by verification.",
+  "picks": [
+    {
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=UF8uR6Z6KLc",
+      "title": "Commencement address",
+      "creator": "Stanford",
+      "minutes": 15,
+      "topic": "craft",
+      "why_for_you": "A short talk about doing work you love, for your interest in craft."
+    },
+    {
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=arj7oStGLkU",
+      "title": "Inside the mind of a master procrastinator",
+      "creator": "TED",
+      "minutes": 14,
+      "topic": "focus",
+      "why_for_you": "A light look at procrastination, for your interest in focus."
+    },
+    {
+      "kind": "newsletter",
+      "url": "https://www.experimental-history.com/p/the-rise-and-fall-of-peer-review",
+      "title": "The rise and fall of peer review",
+      "creator": "Adam Mastroianni, Experimental History",
+      "minutes": 18,
+      "topic": "science",
+      "why_for_you": "A clear argument about how science checks itself, for your interest in science."
+    },
+    {
+      "kind": "newsletter",
+      "url": "https://astralcodexten.substack.com/p/heuristics-that-almost-always-work",
+      "title": "Heuristics That Almost Always Work",
+      "creator": "Scott Alexander, Astral Codex Ten",
+      "minutes": 10,
+      "topic": "learning",
+      "why_for_you": "Short stories about rules of thumb, for your interest in learning."
+    },
+    {
+      "kind": "article",
+      "url": "https://paulgraham.com/top.html",
+      "title": "The Top Idea in Your Mind",
+      "creator": "Paul Graham",
+      "minutes": 8,
+      "topic": "focus",
+      "why_for_you": "A short essay on what your mind returns to, for your interest in focus."
+    },
+    {
+      "kind": "article",
+      "url": "https://paulgraham.com/greatwork.html",
+      "title": "How to Do Great Work",
+      "creator": "Paul Graham",
+      "minutes": 45,
+      "topic": "craft",
+      "why_for_you": "Too long for today; here to show the length guardrail."
+    }
+  ]
+}

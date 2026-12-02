@@ -123,6 +123,18 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       CREATE INDEX hard_things_date ON hard_things (local_date);
     `,
   },
+  {
+    version: 5,
+    sql: `
+      CREATE TABLE daily_things (
+        local_date TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        item TEXT NOT NULL,
+        fetched_at TEXT NOT NULL,
+        PRIMARY KEY (local_date, kind)
+      );
+    `,
+  },
 ];
 
 export function migrate(d: Db): number {

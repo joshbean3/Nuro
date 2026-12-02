@@ -112,3 +112,13 @@ Status values: Proposed, Accepted, Superseded by #N.
 ## 019. Rescue and Hard Thing interpretations
 - **Status:** Accepted, 2026-12-02
 - **Decision:** A habit needs rescue after 5 days without a rep (FRAMEWORK says "2+ misses", which is ambiguous with weekly targets). "Make it smaller" lowers the weekly target by one until the coach proposes stepping back up; it does not auto-restore. The Hard Thing shows on Today until the weekly count is met; Hard Thing reps grow their theme's branch at 2x but are not habit reps and do not change weekly targets.
+
+## 020. Live 3 Things from a server-side Claude curator
+- **Status:** Accepted, 2026-12-02 (supersedes the human-picked batch in FRAMEWORK v0.2 §9)
+- **Context:** The owner wants 3 Things available from day 1, researched fresh from YouTube, Substack and the open web, free and accessible first, with safety guardrails, shown as three embedded boxes.
+- **Decision:**
+  - One curation module (`server/curation`, plain TypeScript, no React Native) runs in two hosts: a local Node dev server (`pnpm curation:dev`) and a Supabase Edge Function for production. The app only ever calls the HTTP endpoint (`EXPO_PUBLIC_CURATION_URL`); the API key never ships in the app, and lint forbids importing the SDK under `src/`.
+  - Model `claude-opus-5-5` with `web_search_20260209` and a strict `submit_picks` tool (structured outputs are incompatible with citations, which web search produces). `pause_turn` is resumed with a cap. Server-side refusal fallbacks are on (`fallbacks: "default"`).
+  - Guardrails in four layers: prompt rules, search-level domain blocklist, server validation (host/kind match, unsafe-term screen, length limits), and live link verification (YouTube oEmbed; page fetch with paywall-marker check). Unverifiable picks are dropped, never shown.
+  - "Ping on open" is implemented as: on every app open, fetch only if today's 3 are not already cached on the device. Caching per day (device) and per day plus interest set (server) keeps the 3 stable through the day, keeps "done for today" meaningful, and avoids paying for a web-research run on every open.
+- **Trade-off:** Opening the app the first time each day can take tens of seconds while research runs; the Library shows a loading state and the sample batch covers failures. Cost scales with distinct interest sets per day, not with opens.

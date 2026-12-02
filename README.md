@@ -12,6 +12,7 @@ A daily mental workout built on neuroplasticity. Small habits, one Hard Thing, 3
 | [docs/ENGINEERING_PLAN.md](docs/ENGINEERING_PLAN.md) | How we build: architecture, quality gates, milestones. |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture decision log. |
 | [docs/RELEASE.md](docs/RELEASE.md) | What works, known gaps, release checklists. |
+| [docs/BACKEND.md](docs/BACKEND.md) | The 3 Things curator: how it works, running it locally, deploying. |
 | [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md) | Product overview, research synthesis, competitive review. |
 | [docs/IOS_HABIT_APP_REVIEW.md](docs/IOS_HABIT_APP_REVIEW.md) | Market and retention research behind the spec. |
 | [data/studies.json](data/studies.json) | Study library. Every science claim in the app cites an ID from here. |
@@ -46,6 +47,10 @@ Run every check CI runs (typecheck, lint, format, tests):
 ```bash
 pnpm check
 ```
+
+## 3 Things curator
+
+Today's 3 come from a server-side Claude curator. To run it locally, see [docs/BACKEND.md](docs/BACKEND.md). Without it, the Library shows that the curator is not connected rather than placeholders.
 
 ## Troubleshooting
 

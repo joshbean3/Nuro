@@ -138,7 +138,7 @@ Expo Router: `app/(tabs)/today.tsx` etc.; modals in `app/(modals)/`.
 | When | Unlocks | First-open step |
 |---|---|---|
 | Day 1 | Today, habits, practice map | (onboarding) |
-| Day 2 | 3 Things | Pick interests (topic chips + "surprise me" slider) [CU01] |
+| Day 1 | 3 Things | None. Interests are optional and tunable in Library [CU01] |
 | First saved item | Review | One-line intro to type-before-reveal [SR07] |
 | End of week 1 | Coach form check | Meet the coach; pick check-in day; journal consent toggles |
 | Week 2 | Hard Thing | Effort card (demand line [NP13] + three bars [NP27, animal, ships only once verified]); pick a theme |
@@ -255,17 +255,24 @@ Role: a calm trainer who adjusts the program. Warm, curious, brief, a little dry
 
 ## 9. 3 Things (curated daily feed)
 
-Unlocks on day 2. Format: one watch, one read, one listen. Hard cap of 3. A "done for today" end state.
+Available from day 1. Format: one **video** (YouTube), one **newsletter post** (Substack), one **article**. Hard cap of 3. A "done for today" end state. (v0.2 change: was watch / read / listen from a human-picked batch, arriving on day 2.)
 
-v1 (launch):
-- A human-picked weekly batch from a source allowlist, tagged by topic and evidence type. No live pipeline.
-- Selection per user = interest match × novelty, with one slot reserved for an adjacent interest.
-- Evidence label on each item: meta-analysis, RCT, observational, preprint, essay.
-- AI writes nothing at launch. The "why this for you" line comes from the topic match ("Because you picked Learning").
+How a day's 3 are chosen:
+1. When the app opens and today's 3 are not cached yet, it asks the curation function (`server/curation`, deployed as one server function). The Claude API key lives only on the server.
+2. The function asks Claude (`claude-opus-5-5`, web search) to research the best current options for the user's interests across YouTube, Substack and the open web, and to return 3 candidates per kind through a strict `submit_picks` tool.
+3. **Free and fully accessible first.** No paywall, no login wall, no metered "free articles left" sites. Known hard-paywall domains are blocked at the search level.
+4. **Guardrails, in layers:**
+   - Prompt rules: safe and non-harmful (no sexual content, gore, hate, self-harm, extremism, scams, gambling, medical or disease claims, outrage bait), substantive, from credible creators, evergreen, worth a reader's time.
+   - Search-level domain blocklist (paywalls and low-quality feeds).
+   - Server validation: https only, kind must match the host (video on YouTube, newsletter on Substack, article elsewhere), unsafe-term screen on titles and descriptions, length limits (video 30 min or less, reading 25 min or less).
+   - Live verification: every link is opened by the server. YouTube videos must resolve through oEmbed (exists, public, embeddable). Pages must load (HTTP 200, HTML) with no paywall markers. Anything that fails is dropped; the best surviving candidate per kind wins.
+5. Results are cached per day and interest set on the server and per day on the device, so reopening the app the same day shows the same 3 and costs nothing.
+6. If the function is unreachable or a kind has no verified candidate, that slot falls back to the bundled sample batch, clearly labeled.
+7. AI writes only the one-line "why this for you". It never writes or summarizes the content itself. No AI-written articles.
 
-Later (P2):
-- Source allowlist pipeline (journals and press releases, PubMed and arXiv, quality long-form outlets, human-picked podcasts and videos), scored by interest × quality × novelty.
-- AI writes only a one-line "why this for you" and two recall questions. No AI-written articles.
+Interests: the 3 work without any picks (broad defaults). Library offers "Tune topics" to set interests at any time.
+
+Display: three distinct embedded boxes. The video plays inline (YouTube embed). Newsletter and article boxes show the publication, title, description and image, and open in an in-app reader (no leaving the app).
 
 Always: saving an item requires one sentence, "why I saved this," which becomes a review card.
 
@@ -391,11 +398,11 @@ v1 must-haves (public launch):
 - Practice map with grow, fade and floor
 - Rules-based coach form check with approve/edit proposals; rescue flow
 - Hard Thing (3x/week default)
-- 3 Things from a human-picked weekly batch
+- 3 Things researched daily by the curation function, with guardrails and verification (§9)
 - Save-with-why → FSRS review
 - Soft paywall, trial timeline, Plus entitlements
 
-P2 (first 90 days after launch): LLM coach voice, 3 Things pipeline, widgets and "Log a rep" App Intent, contextual HealthKit, notification template rotation, paywall experiments, opt-in practice buddy.
+P2 (first 90 days after launch): LLM coach voice, widgets and "Log a rep" App Intent, contextual HealthKit, notification template rotation, paywall experiments, opt-in practice buddy.
 
 Later: user-added sources, voice journaling, Android, outcome self-tests.
 

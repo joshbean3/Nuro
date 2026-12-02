@@ -27,6 +27,17 @@ module.exports = defineConfig([
               name: 'expo-haptics',
               message: 'Import haptics from @/services/haptics so every haptic maps to an event.',
             },
+            {
+              name: '@anthropic-ai/sdk',
+              message:
+                'The Claude API key never ships in the app. Call the curation endpoint instead (DECISIONS 020).',
+            },
+          ],
+          patterns: [
+            {
+              group: ['**/server/*', '**/server/**'],
+              message: 'Server code never ships in the app (DECISIONS 020).',
+            },
           ],
         },
       ],
@@ -42,6 +53,12 @@ module.exports = defineConfig([
   {
     files: ['src/theme/**/*.{ts,tsx}'],
     rules: { 'no-restricted-syntax': 'off' },
+  },
+
+  // Tests may use inline require() to load modules in isolation (jest.isolateModules).
+  {
+    files: ['**/__tests__/**/*.{ts,tsx}'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
 
   // Domain layer is pure TypeScript: no React, React Native or Expo.
