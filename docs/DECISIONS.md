@@ -84,3 +84,31 @@ Status values: Proposed, Accepted, Superseded by #N.
 - **Context:** About 470 MB of reference screenshots (Oura, Open, TIDE, pillowtalk, Fabulous, Life Reset) made git unusably slow, especially from an iCloud-synced folder.
 - **Decision:** The repo holds only the Nuro concept boards (`design/concepts/`). Reference screenshots stay outside git, in the original Desktop folder. Findings from them are summarized in `docs/PRODUCT_BRIEF.md` Section 6.
 - **Trade-off:** The references aren't versioned or available on other machines. Acceptable: they are third-party screenshots for inspiration, not project source.
+
+## 015. Expo SDK 58 conventions and ESLint 9
+- **Status:** Accepted, 2026-12-02
+- **Context:** M0 scaffolded on Expo SDK 58. Some SDK 58 conventions differ from the original plan, and the newest ESLint (10) breaks `eslint-plugin-react`, which `eslint-config-expo` depends on.
+- **Decision:** Routes live in `src/app/` (the SDK 55+ default). Config stays in `app.json` until M4 needs environment variants. ESLint is pinned to `^9` until `eslint-plugin-react` supports 10. Router tests use the async `renderRouter` from `expo-router/testing-library` (RNTL 14+, Jest 30).
+- **Trade-off:** One major version behind on ESLint. Revisit when `eslint-plugin-react` lists ESLint 10 as a peer.
+
+## 016. Raw SQL repositories behind a small Db interface (supersedes 003)
+- **Status:** Accepted, 2026-12-02
+- **Context:** Drizzle's Expo migrations need a Babel inline-import plugin and generated migration bundles. Our schema is about eight small tables.
+- **Decision:** Repositories use plain SQL through a five-method `Db` interface (`src/data/db.ts`). On device it wraps `expo-sqlite`'s synchronous API; in tests it wraps `better-sqlite3` in memory with the same migrations. Migrations are an append-only array keyed by `PRAGMA user_version`. Writes call `notifyChange()`, and screens re-query through `useDbVersion()`.
+- **Trade-off:** No generated types for rows; each repository maps rows by hand and is covered by tests.
+
+## 017. Weekly rule interpretations
+- **Status:** Accepted, 2026-12-02
+- **Context:** FRAMEWORK §6b leaves edge cases open.
+- **Decision:** One rep per habit per local day counts. A habit created mid-week has its target capped at the days remaining. Paused and archived days are removed from the target; a week where every habit is paused neither extends nor breaks the run. Auto-repair applies only once a week has ended. Earn back needs 3 reps across any habits on Monday to Wednesday of the following week.
+- **Trade-off:** Earn back counts reps across habits rather than per habit, which is more forgiving. Revisit with TestFlight data.
+
+## 018. Purchases behind a seam until RevenueCat is configured
+- **Status:** Accepted, 2026-12-02
+- **Context:** RevenueCat needs an account, App Store Connect products and API keys, and `react-native-purchases` needs a native rebuild. None of that exists yet.
+- **Decision:** All entitlement checks go through `src/services/purchases.ts` (`hasPlus`, `purchase`, `restore`). Today it is a stub: dev builds read a Settings toggle, release builds are always free, and purchase reports "not connected". Gating rules live in `src/domain/plus`. Wiring RevenueCat replaces only the service file.
+- **Trade-off:** The paywall cannot complete a purchase yet. It is honest about that in-app.
+
+## 019. Rescue and Hard Thing interpretations
+- **Status:** Accepted, 2026-12-02
+- **Decision:** A habit needs rescue after 5 days without a rep (FRAMEWORK says "2+ misses", which is ambiguous with weekly targets). "Make it smaller" lowers the weekly target by one until the coach proposes stepping back up; it does not auto-restore. The Hard Thing shows on Today until the weekly count is met; Hard Thing reps grow their theme's branch at 2x but are not habit reps and do not change weekly targets.

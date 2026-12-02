@@ -1,4 +1,43 @@
-.DS_Store
+# dependencies
 node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Generated native folders (Continuous Native Generation)
+/ios
+/android
+.kotlin/
+
+# Signing and secrets
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
 .env
 .env.*
+!.env.example
+
+# Metro
+.metro-health-check*
+
+# Tests
+coverage/
+
+# Logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.*
+
+# OS
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo

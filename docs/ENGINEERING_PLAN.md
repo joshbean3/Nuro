@@ -44,12 +44,13 @@ A single Expo app (no monorepo). A `supabase/` folder arrives only when sync is 
 
 ```
 nuro/
-├─ app/                      # Expo Router routes only. Thin: compose features, no logic
-│  ├─ (tabs)/                # today.tsx, practice.tsx, library.tsx, you.tsx, _layout.tsx
-│  ├─ (modals)/              # coach-check, rescue, paywall, celebration, primers
-│  ├─ onboarding/            # [slug].tsx keyed by FRAMEWORK §4a slugs
-│  └─ _layout.tsx            # providers, fonts, db init, splash
 ├─ src/
+│  ├─ app/                   # Expo Router routes only (SDK 55+ default). Thin: compose features, no logic
+│  │  ├─ index.tsx           # entry gate: redirects to /today (M5: to onboarding if not done)
+│  │  ├─ (tabs)/             # today.tsx, practice.tsx, library.tsx, you.tsx, _layout.tsx
+│  │  ├─ (modals)/           # coach-check, rescue, paywall, celebration, primers
+│  │  ├─ onboarding/         # [slug].tsx keyed by FRAMEWORK §4a slugs
+│  │  └─ _layout.tsx         # providers, fonts, db init, splash
 │  ├─ domain/                # PURE TS. No React, no Expo imports (lint-enforced)
 │  │  ├─ time/               # local dates, ISO weeks (Mon start), tz handling
 │  │  ├─ habits/             # weekly target, week record, repair, earn back, lifetime reps
@@ -73,7 +74,7 @@ nuro/
 ```
 
 ### 3b. Dependency rule
-`app → features → (ui, services, data, science, copy) → domain`. Arrows point inward only. `domain` imports nothing from the app. Enforced with ESLint `no-restricted-imports` (and `import/no-restricted-paths`).
+`src/app → features → (ui, services, data, science, copy) → domain`. Arrows point inward only. `domain` imports nothing from the app. Enforced with ESLint `no-restricted-imports` (and `import/no-restricted-paths`).
 
 ### 3c. Data flow
 - Writes: UI event → feature hook → repository (Drizzle) → SQLite → live query updates the screen.
@@ -137,7 +138,7 @@ Branch protection: `main` requires CI green. EAS builds run on tags (`v*`) or ma
 - **Commits:** Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`), present tense.
 - **PRs:** one slice per PR, ideally under ~400 lines changed. PR template carries the definition of done.
 - **Milestone tracking:** one GitHub milestone per M-number, issues per slice. The milestone table below is the backlog until then.
-- **Versioning:** semantic version in `app.config.ts`; build numbers auto-incremented by EAS.
+- **Versioning:** semantic version in `app.json` (later `app.config.ts`); build numbers auto-incremented by EAS.
 - **Decisions:** any choice that is hard to reverse gets an entry in `docs/DECISIONS.md`.
 - **Working with Claude Code:** one milestone slice per session. Start each session by reading CLAUDE.md, the relevant FRAMEWORK.md sections and this plan's milestone entry. End with tests green, the milestone checklist updated, and a commit.
 
@@ -152,7 +153,7 @@ Branch protection: `main` requires CI green. EAS builds run on tags (`v*`) or ma
 | TestFlight external | EAS Build `production` profile, submitted with EAS Submit | 10 testers at M4, more later |
 | Production | App Store | Public at v1 |
 
-- **Config:** `app.config.ts` reads `APP_ENV` (`development`, `preview`, `production`) for bundle ID suffixes, app name and analytics keys. Secrets live in EAS environment variables, never in git.
+- **Config:** `app.json` until M4; at M4 it becomes `app.config.ts`, which reads `APP_ENV` (`development`, `preview`, `production`) for bundle ID suffixes, app name and analytics keys. Secrets live in EAS environment variables, never in git.
 - **OTA updates:** EAS Update for JS-only fixes on the preview and production channels. Never use OTA to change what App Review approved (paywall, claims, data use).
 - **Release checklist** (lives in `docs/RELEASE.md` from M4): version bump, changelog, Maestro pass, manual a11y pass, study verify check, privacy manifest, App Review notes.
 
@@ -170,12 +171,21 @@ Branch protection: `main` requires CI green. EAS builds run on tags (`v*`) or ma
 
 ## 8. Milestones
 
+**Status (2026-12-02):** first pass of M0 to M10 is built and running on the simulator. Hardware, accounts and human tasks (testers, curation, study verification, store setup) remain; see `docs/RELEASE.md` for the gap list.
+
 Effort is in focused working sessions. Each milestone ends with a demo on a real phone.
 
 ### M0: Repo and tooling (1 session)
-- Expo app (latest stable SDK at init, pinned), TypeScript strict, Expo Router, dev client.
-- pnpm, `.nvmrc`, ESLint + Prettier with the custom rules, Jest configured for `domain/` and components.
-- CI workflow, PR template, `README.md`.
+- [x] Expo SDK 58 (RN 0.88, React 19.3, TS 6), Expo Router with typed routes, `expo-dev-client`
+- [x] Entry gate (`src/app/index.tsx`) and 4 tabs with placeholder screens; minimal color tokens
+- [x] pnpm 10 (pinned via `packageManager`, hoisted linker), `.nvmrc`
+- [x] TypeScript strict + `noUncheckedIndexedAccess`; `@/*` path alias to `src/*`
+- [x] ESLint 9 flat config with architecture rules (pure domain, haptics module, no raw colors), verified with probe files; Prettier
+- [x] Jest 30 + `jest-expo` + RNTL 14; router smoke test (entry redirect, 4 tabs)
+- [x] CI workflow (typecheck, lint, format, test); PR template; README
+- [x] Runs in the simulator (dev build, iOS 26.2)
+- [ ] Runs on a physical iPhone
+- [ ] CI green on the first PR; branch protection on `main`
 - **Done when:** a blank 4-tab app runs in the simulator and on a phone; CI is green on a PR.
 
 ### M1: Foundation (1 session)
@@ -189,7 +199,7 @@ Effort is in focused working sessions. Each milestone ends with a demo on a real
 
 ### M2: Core loop (2 to 3 sessions)
 - `domain/time` with an injected clock; `domain/habits`: weekly progress, on-target, auto-repair, earn back, lifetime reps, weeks on target. Exhaustive unit tests (DST, tz travel, week edges, mid-week habit creation, paused habits).
-- `data/`: Drizzle schema for `User`, `FocusArea`, `Habit`, `HabitLog`, `Unlock`; first migration; repositories with tests.
+- `data/`: SQL schema (DECISIONS 016) for `User`, `FocusArea`, `Habit`, `HabitLog`, `Unlock`; first migration; repositories with tests.
 - Today screen (Stem layout): habit rows with weekly dots, one-tap log with bud animation and haptic, undo, "Done for today" end state, empty state. Seed plan (3 habits) behind a dev switch in place of onboarding.
 - PostHog with the core events for this loop.
 - **Done when:** a user can log reps for a simulated 3 weeks (via clock injection in dev) and see correct weekly progress, repair and earn back; the Maestro core-loop flow passes.

@@ -1,0 +1,43 @@
+import type { HardTheme } from '@/domain/hardThing';
+
+export const hardCopy = {
+  label: '1 Hard Thing',
+  introTitle: 'Effort is the signal.',
+  introBody:
+    'Easy repetition does not drive much change. Demand a little above your current level does. Pick something hard, but doable.',
+  demandLabel: 'Demand steps up, capacity follows',
+  barsLabels: ['Easy', 'Hard + success', 'Hard + fail'],
+  willpower: 'Willpower is not a tank that empties. Missing one is data, not failure.',
+  pickTitle: 'Pick a theme',
+  perWeek: (n: number) => `${n} times a week`,
+  start: 'Start',
+  begin: 'Begin',
+  pause: 'Pause',
+  resume: 'Resume',
+  end: 'End',
+  markDone: 'Mark done',
+  doneTitle: 'Hard Thing done.',
+  reflectPrompt: 'One line about it, if you want. Your words only.',
+  reflectPlaceholder: 'It was hard because...',
+  save: 'Save',
+  skip: 'Skip',
+  close: 'Close',
+  arrives: 'Your Hard Thing arrives in week 2.',
+  safety: 'Pick something safe for your body. Stop if anything hurts.',
+  minutes: (n: number) => (n >= 60 ? `${n / 60} hours` : `${n} min`),
+  untimed: 'Do it, then mark it done',
+  now: 'Now',
+  changeTheme: 'Change theme',
+  themes: {
+    stillness: { title: 'Stillness', detail: '10 minutes alone with your thoughts, no phone.' },
+    longRead: { title: 'Long read', detail: '30 minutes of one long piece.' },
+    writeItOut: { title: 'Write it out', detail: '15 minutes, one question, no editing.' },
+    learnRep: { title: 'Learn a rep', detail: 'One practice block of your new skill.' },
+    hardQuestion: {
+      title: 'Ask a hard question',
+      detail: 'One real conversation you have been avoiding.',
+    },
+    offline: { title: 'Offline block', detail: '2 hours with no feeds.' },
+    physicalEdge: { title: 'Physical edge', detail: 'Something physical, chosen by you.' },
+  } satisfies Record<HardTheme, { title: string; detail: string }>,
+};
