@@ -2,7 +2,7 @@
 
 A daily mental workout built on neuroplasticity. Small habits, one Hard Thing, 3 curated things, spaced review, a weekly coach, and a practice map that grows and fades. Under 10 minutes a day.
 
-**Status:** M0 (repo and tooling) in progress. App shell with 4 tabs runs; no features yet.
+**Status:** first-pass product. Every milestone (M0 to M10) is built and runs on the iOS simulator. See [docs/RELEASE.md](docs/RELEASE.md) for what works, known gaps and the TestFlight checklist.
 
 ## Docs
 
@@ -11,6 +11,7 @@ A daily mental workout built on neuroplasticity. Small habits, one Hard Thing, 3
 | [docs/FRAMEWORK.md](docs/FRAMEWORK.md) | Product spec. What to build. Source of truth. |
 | [docs/ENGINEERING_PLAN.md](docs/ENGINEERING_PLAN.md) | How we build: architecture, quality gates, milestones. |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture decision log. |
+| [docs/RELEASE.md](docs/RELEASE.md) | What works, known gaps, release checklists. |
 | [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md) | Product overview, research synthesis, competitive review. |
 | [docs/IOS_HABIT_APP_REVIEW.md](docs/IOS_HABIT_APP_REVIEW.md) | Market and retention research behind the spec. |
 | [data/studies.json](data/studies.json) | Study library. Every science claim in the app cites an ID from here. |

@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { color, radius, space } from '@/theme/tokens';
 import { Text } from '@/ui/Text';
 
-import { assertShippable, resolveBadge } from './studies';
+import { assertShippable, badgePrefix, resolveBadge } from './studies';
 
 /** The only way to render a citation (CLAUDE.md science rules). Tap opens the full study. */
 export function StudyBadge({ id }: { id: string }) {
@@ -28,7 +28,7 @@ export function StudyBadge({ id }: { id: string }) {
     >
       <View style={[styles.badge, res.kind === 'unverified' && styles.bad]}>
         <Text variant="label" color={res.kind === 'unverified' ? 'danger' : 'textMuted'}>
-          {`${res.kind === 'unverified' ? 'UNVERIFIED · ' : 'STUDY · '}${res.label}`}
+          {`${res.kind === 'unverified' ? 'UNVERIFIED' : badgePrefix(res.study)} · ${res.label}`}
         </Text>
       </View>
       {res.animal ? (

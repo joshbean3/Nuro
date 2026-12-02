@@ -146,7 +146,7 @@ export const WANT_TO_AREA: Record<string, FocusArea> = {
 };
 
 export const ANCHORS = ['morning coffee', 'brushing my teeth', 'lunch', 'getting home', 'dinner'];
-export const PLACES = ['the kitchen', 'my desk', 'the bedroom', 'outside'];
+export const PLACES = ['in the kitchen', 'at my desk', 'in the bedroom', 'outside'];
 export const ENV_ACTIONS = [
   'Book on my pillow',
   'Shoes by the door',

@@ -1,5 +1,12 @@
 import { isAnimalStudy } from '../schema';
-import { allStudies, assertShippable, badgeLabel, getStudy, resolveBadge } from '../studies';
+import {
+  allStudies,
+  assertShippable,
+  badgeLabel,
+  badgePrefix,
+  getStudy,
+  resolveBadge,
+} from '../studies';
 
 describe('study library', () => {
   it('loads and validates every study', () => {
@@ -13,8 +20,14 @@ describe('study library', () => {
     expect(isAnimalStudy(getStudy('NP04')!)).toBe(false); // human MRI
   });
 
-  it('labels badges with type and year only', () => {
+  it('labels badges with type and year only, shortening long types', () => {
     expect(badgeLabel(getStudy('FA01')!)).toBe('RCT · 2011');
+    expect(badgeLabel(getStudy('HB02')!)).toBe('Systematic review · 2024');
+  });
+
+  it('calls historical sources sources, not studies', () => {
+    expect(badgePrefix(getStudy('NP00')!)).toBe('SOURCE');
+    expect(badgePrefix(getStudy('NP04')!)).toBe('STUDY');
   });
 });
 

@@ -21,8 +21,13 @@ export type BadgeResolution =
 
 /** Short badge text, e.g. "RCT · 2011". Numbers never come from here, only from `number`. */
 export function badgeLabel(s: Study): string {
-  const type = s.type.length > 22 ? s.type.split(/[,(;]/)[0]!.trim() : s.type;
+  const type = s.type.length > 22 ? s.type.split(/[,(;/]/)[0]!.trim() : s.type;
   return `${type} · ${s.year}`;
+}
+
+/** Historical sources are cited for origin, not as evidence, so they are not called studies. */
+export function badgePrefix(s: Study): string {
+  return s.grade === 'H' ? 'SOURCE' : 'STUDY';
 }
 
 export function resolveBadge(

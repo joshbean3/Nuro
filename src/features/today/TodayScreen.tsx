@@ -32,7 +32,15 @@ export function TodayScreen() {
   const coach = useCoach();
   const next = t.items.find((i) => !i.settled);
   const nextExtra: TodayExtra | undefined = next ? undefined : t.extras.find((e) => !e.settled);
-  const rescue = coach.rescue[0];
+  // Pop-up policy (review doc §7): at most one unsolicited card. Priority: form check, rescue, earn back.
+  const card: 'coach' | 'rescue' | 'earnBack' | null = coach.formDue
+    ? 'coach'
+    : coach.rescue[0]
+      ? 'rescue'
+      : t.summary.earnBackOpen && t.summary.earnBackOpen.repsNeeded > 0
+        ? 'earnBack'
+        : null;
+  const rescue = card === 'rescue' ? coach.rescue[0] : undefined;
   const openExtra = (e: TodayExtra) => router.push(EXTRA_ROUTE[e.key]);
 
   const toggle = (item: TodayHabit) => {
@@ -92,7 +100,7 @@ export function TodayScreen() {
         {t.remaining > 0 ? todayCopy.remaining(t.remaining) : todayCopy.doneTitle}
       </Text>
 
-      {coach.formDue ? (
+      {card === 'coach' ? (
         <Card>
           <Text variant="headline">{coachCopy.cardTitle}</Text>
           <Text color="textMuted">{coachCopy.cardBody}</Text>
@@ -134,7 +142,7 @@ export function TodayScreen() {
         </Card>
       ) : null}
 
-      {t.summary.earnBackOpen && t.summary.earnBackOpen.repsNeeded > 0 ? (
+      {card === 'earnBack' && t.summary.earnBackOpen ? (
         <Card>
           <Text color="textMuted">{todayCopy.earnBack(t.summary.earnBackOpen.repsNeeded)}</Text>
         </Card>

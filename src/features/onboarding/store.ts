@@ -20,7 +20,7 @@ const initial = {
   areas: [],
   tiny: {},
   anchor: 'morning coffee',
-  place: 'the kitchen',
+  place: 'in the kitchen',
   weeklyTarget: DEFAULT_WEEKLY_TARGET,
   committed: false,
 };

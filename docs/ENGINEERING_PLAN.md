@@ -171,6 +171,8 @@ Branch protection: `main` requires CI green. EAS builds run on tags (`v*`) or ma
 
 ## 8. Milestones
 
+**Status (2026-12-02):** first pass of M0 to M10 is built and running on the simulator. Hardware, accounts and human tasks (testers, curation, study verification, store setup) remain; see `docs/RELEASE.md` for the gap list.
+
 Effort is in focused working sessions. Each milestone ends with a demo on a real phone.
 
 ### M0: Repo and tooling (1 session)
