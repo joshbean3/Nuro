@@ -5,3 +5,13 @@ jest.mock('@/data/openDevice', () => ({
 
 // Reanimated runs natively; Jest uses a small hand-written mock of the APIs the app uses.
 jest.mock('react-native-reanimated', () => require('./test/reanimatedMock'));
+jest.mock('@shopify/react-native-skia', () => require('./test/skiaMock'));
+jest.mock('expo-notifications', () => ({
+  setNotificationHandler: jest.fn(),
+  getPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  scheduleNotificationAsync: jest.fn(async () => 'id'),
+  cancelAllScheduledNotificationsAsync: jest.fn(async () => undefined),
+  SchedulableTriggerInputTypes: { DAILY: 'daily' },
+  IosAuthorizationStatus: { PROVISIONAL: 3 },
+}));

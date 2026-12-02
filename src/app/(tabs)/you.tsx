@@ -1,5 +1,5 @@
-import { PlaceholderScreen } from '@/ui/PlaceholderScreen';
+import { YouScreen } from '@/features/you/YouScreen';
 
 export default function YouRoute() {
-  return <PlaceholderScreen title="You" note="Your practice map lands here in M3." />;
+  return <YouScreen />;
 }

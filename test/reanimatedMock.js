@@ -25,7 +25,13 @@ module.exports = {
   withRepeat: identity,
   cancelAnimation: () => undefined,
   runOnJS: (fn) => fn,
-  Easing: { linear: identity, ease: identity, out: () => identity, inOut: () => identity, bezier: () => identity },
+  Easing: {
+    linear: identity,
+    ease: identity,
+    out: () => identity,
+    inOut: () => identity,
+    bezier: () => identity,
+  },
   FadeIn: { duration: () => ({}) },
   FadeOut: { duration: () => ({}) },
 };

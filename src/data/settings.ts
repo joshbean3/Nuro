@@ -6,9 +6,18 @@ export interface Settings {
   hapticsEnabled: boolean;
   installedOn: string | null;
   onboardingDone: boolean;
+  reminderEnabled: boolean;
+  /** "HH:MM", local time. */
+  reminderTime: string;
 }
 
-const DEFAULTS: Settings = { hapticsEnabled: true, installedOn: null, onboardingDone: false };
+const DEFAULTS: Settings = {
+  hapticsEnabled: true,
+  installedOn: null,
+  onboardingDone: false,
+  reminderEnabled: false,
+  reminderTime: '07:30',
+};
 
 export const settingsRepo = {
   get<K extends keyof Settings>(key: K): Settings[K] {
@@ -20,3 +29,19 @@ export const settingsRepo = {
     notifyChange();
   },
 };
+
+/** Every table the user owns. Used by export and "delete all data". */
+export const USER_TABLES = ['habit_logs', 'habits', 'settings'];
+
+export function exportAll(): Record<string, unknown[]> {
+  const out: Record<string, unknown[]> = {};
+  for (const table of USER_TABLES) out[table] = db().all(`SELECT * FROM ${table}`);
+  return out;
+}
+
+export function deleteAllData(): void {
+  db().transaction(() => {
+    for (const table of USER_TABLES) db().run(`DELETE FROM ${table}`);
+  });
+  notifyChange();
+}

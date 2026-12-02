@@ -6,11 +6,14 @@ import { useEffect } from 'react';
 
 import { setDbOpener } from '@/data/db';
 import { openDeviceDb } from '@/data/openDevice';
+import { settingsRepo } from '@/data/settings';
+import { setHapticsEnabled } from '@/services/haptics';
 import { fontAssets } from '@/theme/fonts';
 import { color } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 setDbOpener(() => openDeviceDb());
+setHapticsEnabled(settingsRepo.get('hapticsEnabled'));
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);

@@ -117,6 +117,16 @@ export const logsRepo = {
     notifyChange();
   },
 
+  /** Dev and import only: insert a rep on a specific local date. */
+  insertAt(habitId: string, date: LocalDate, tz: string, hard = false): void {
+    db().run(
+      `INSERT OR IGNORE INTO habit_logs (id, habit_id, local_date, tz, logged_at, hard)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [newId(), habitId, date, tz, `${date}T12:00:00.000Z`, hard ? 1 : 0],
+    );
+    notifyChange();
+  },
+
   unlog(habitId: string, date: LocalDate): void {
     db().run('DELETE FROM habit_logs WHERE habit_id = ? AND local_date = ?', [habitId, date]);
     notifyChange();
