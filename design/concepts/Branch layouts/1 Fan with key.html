@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nuro — Branches as a fan with a key</title>
+</head>
+<body>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;500&display=swap">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.mono{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.14em;color:#C4C8D0}
+.hand{font-family:'Caveat',cursive;font-size:20px;line-height:1.1;color:#C4C8D0}
+.num{position:absolute;width:16px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#EDE6D8}
+</style>
+
+<div style="width: 860px; height: 904px; box-sizing: border-box; padding: 30px; display: flex; gap: 20px; background: #E9E7E2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #EDE6D8">
+
+  <!-- Onboarding: what a branch means, one tree, three states -->
+  <div style="width: 390px; height: 844px; border-radius: 44px; overflow: hidden; position: relative; background: linear-gradient(180deg, #1A2230 0%, #222A39 60%, #2A2C3A 100%)">
+    <div aria-hidden="true" style="position: absolute; left: 60px; top: 300px; width: 270px; height: 270px; border-radius: 50%; background: #E8A77C; filter: blur(110px); opacity: 0.18"></div>
+    <div style="position: relative; height: 844px; box-sizing: border-box; padding: 64px 28px 36px; display: flex; flex-direction: column">
+      <div class="mono" style="font-size: 10px; letter-spacing: 0.16em">HOW TO READ YOUR TREE</div>
+      <div style="margin-top: 12px; font-size: 28px; line-height: 1.16; letter-spacing: -0.01em">Every practice is a branch.</div>
+      <svg aria-hidden="true" width="334" height="250" viewBox="0 0 334 250" fill="none" stroke="#EDE6D8" stroke-linecap="round" style="margin-top: 30px">
+        <path d="M167 242 C164 216, 170 190, 167 166" stroke-width="2.2"/>
+        <path d="M167 166 C140 140, 86 120, 58 62" stroke-width="1.3"/>
+        <circle cx="57" cy="60" r="5" fill="#222A39" stroke-width="1.3"/>
+        <path d="M167 166 C172 120, 162 70, 168 26" stroke="#E8A77C" stroke-width="2.8"/>
+        <circle cx="167" cy="118" r="4" fill="#E8A77C" stroke="none"/>
+        <circle cx="165" cy="72" r="4" fill="#E8A77C" stroke="none"/>
+        <circle cx="168" cy="24" r="6.5" fill="#E8A77C" stroke="none"/>
+        <path d="M167 166 C194 140, 248 120, 276 62" stroke-width="1.6" stroke-dasharray="1 6" stroke-opacity="0.7"/>
+        <circle cx="277" cy="60" r="5" stroke-width="1.1" stroke-opacity="0.6"/>
+        <path d="M100 246 C140 242, 200 249, 234 244" stroke-width="1.1" stroke-opacity="0.5"/>
+      </svg>
+      <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+        <div><div class="mono" style="color: #EDE6D8">LEFT</div><div style="margin-top: 6px; font-size: 15px">You choose it</div><div style="margin-top: 4px; font-size: 12px; line-height: 1.45; color: #C4C8D0">One branch for each practice you pick.</div></div>
+        <div><div class="mono" style="color: #E8A77C">MIDDLE</div><div style="margin-top: 6px; font-size: 15px">Reps grow it</div><div style="margin-top: 4px; font-size: 12px; line-height: 1.45; color: #C4C8D0">Each rep adds a bud. Hard reps count double.</div></div>
+        <div><div class="mono" style="color: #EDE6D8">RIGHT</div><div style="margin-top: 6px; font-size: 15px">Rest fades it</div><div style="margin-top: 4px; font-size: 12px; line-height: 1.45; color: #C4C8D0">It dims when you stop. It never disappears.</div></div>
+      </div>
+      <div class="hand" style="margin-top: 26px; margin-left: 30px; transform: rotate(-2deg)">that&rsquo;s the whole idea.</div>
+      <div style="flex-grow: 1"></div>
+      <div class="mono" style="font-size: 8.5px; letter-spacing: 0.12em">A MAP OF YOUR PRACTICE, NOT A SCAN OF YOUR BRAIN</div>
+      <button style="margin-top: 10px; height: 56px; display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 17px">Pick my branches</span>
+        <svg aria-hidden="true" width="170" height="22" viewBox="0 0 170 22" fill="none" stroke="#EDE6D8" stroke-width="1.4" stroke-linecap="round"><path d="M2 12 C40 6, 104 17, 164 10 M151 3 L165 10 L152 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Today: tree as picture, numbered key below -->
+  <div style="width: 390px; height: 844px; border-radius: 44px; overflow: hidden; position: relative; background: linear-gradient(180deg, #1A2230 0%, #222A39 60%, #2A2C3A 100%)">
+    <div aria-hidden="true" style="position: absolute; left: 75px; top: 230px; width: 240px; height: 240px; border-radius: 50%; background: #E8A77C; filter: blur(100px); opacity: 0.2"></div>
+    <svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" fill="none" stroke="#EDE6D8" stroke-linecap="round" style="position: absolute; left: 0; top: 0">
+      <path d="M195 420 C193 404, 197 388, 195 370" stroke-width="2.4"/>
+      <path d="M195 370 C150 360, 100 350, 54 319" stroke-width="2.2"/>
+      <path d="M195 370 C165 340, 125 310, 95 259" stroke-width="1.8"/>
+      <path d="M195 370 C205 320, 222 270, 231 224" stroke-width="1.5"/>
+      <path d="M195 370 C225 340, 265 310, 295 259" stroke-width="1.2"/>
+      <path d="M195 370 C240 360, 290 350, 336 319" stroke-width="1.2"/>
+      <path d="M195 370 C185 320, 168 270, 159 224" stroke="#E8A77C" stroke-width="2.6"/>
+      <circle cx="54" cy="318" r="6" fill="#EDE6D8" stroke="none"/>
+      <circle cx="95" cy="258" r="6" fill="#222A39" stroke-width="1.4"/>
+      <circle cx="159" cy="222" r="14" stroke="#E8A77C" stroke-opacity="0.5"/>
+      <circle cx="159" cy="222" r="7" fill="#E8A77C" stroke="none"/>
+      <circle cx="231" cy="222" r="6" fill="#222A39" stroke-width="1.4"/>
+      <circle cx="295" cy="258" r="5" fill="#222A39" stroke-width="1.3"/>
+      <circle cx="336" cy="318" r="5" fill="#222A39" stroke-width="1.3"/>
+      <path d="M130 424 C160 420, 230 427, 260 422" stroke-width="1.1" stroke-opacity="0.5"/>
+      <path d="M28 452 C120 448, 270 455, 362 450" stroke-width="1" stroke-opacity="0.3"/>
+    </svg>
+    <div class="mono" style="position: absolute; left: 28px; top: 64px; font-size: 10px; letter-spacing: 0.16em">WEDNESDAY &middot; WEEK 2</div>
+    <div style="position: absolute; left: 28px; top: 84px; font-size: 26px; letter-spacing: -0.01em">Six small things today.</div>
+
+    <div class="num" style="left: 27px; top: 304px">1</div>
+    <div class="num" style="left: 72px; top: 236px">2</div>
+    <div class="num" style="left: 145px; top: 188px; color: #E8A77C">3</div>
+    <div class="num" style="left: 229px; top: 196px">4</div>
+    <div class="num" style="left: 302px; top: 236px">5</div>
+    <div class="num" style="left: 347px; top: 304px">6</div>
+
+    <div style="position: absolute; left: 28px; right: 28px; top: 474px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 22px; grid-auto-flow: column; grid-template-rows: repeat(3, auto)">
+      <div><div class="mono">1 &middot; MOVE &middot; DONE</div><div style="margin-top: 4px; font-size: 16px; color: #C4C8D0">Walk 10 min</div></div>
+      <div><div class="mono">2 &middot; READ &middot; 3 OF 5</div><div style="margin-top: 4px; font-size: 16px">10 pages, on paper</div></div>
+      <div><div class="mono" style="color: #E8A77C">3 &middot; HARD THING &middot; NOW</div><div style="margin-top: 4px; font-size: 16px">Long read, 30 min</div></div>
+      <div><div class="mono">4 &middot; STILLNESS &middot; 2 OF 5</div><div style="margin-top: 4px; font-size: 16px">Sit still, 2 min</div></div>
+      <div><div class="mono">5 &middot; TODAY ONLY</div><div style="margin-top: 4px; font-size: 16px">3 things</div></div>
+      <div><div class="mono">6 &middot; 5 CARDS &middot; 3 MIN</div><div style="margin-top: 4px; font-size: 16px">Review</div></div>
+    </div>
+
+    <div class="hand" style="position: absolute; left: 28px; top: 698px; white-space: nowrap; transform: rotate(-2deg)">thicker branch = more reps lately.</div>
+    <button aria-label="Begin the long read" style="position: absolute; right: 28px; top: 680px; width: 56px; height: 56px; border-radius: 50%; background: #E8A77C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l12 7-12 7z" fill="#1A2230"/></svg></button>
+    <div class="mono" style="position: absolute; left: 0; top: 752px; width: 390px; text-align: center; font-size: 8.5px; letter-spacing: 0.12em">A MAP OF YOUR PRACTICE, NOT A SCAN OF YOUR BRAIN</div>
+
+    <div style="position: absolute; left: 28px; right: 28px; bottom: 14px; display: flex; justify-content: space-between; font-size: 14px">
+      <button style="height: 44px; min-width: 48px; position: relative">today
+        <svg aria-hidden="true" width="44" height="6" viewBox="0 0 44 6" fill="none" stroke="#E8A77C" stroke-width="1.6" stroke-linecap="round" style="position: absolute; left: -2px; top: 34px"><path d="M2 3 C12 1, 28 5, 42 2"/></svg>
+      </button>
+      <button style="height: 44px; min-width: 48px; color: #C4C8D0; text-align: center">review</button>
+      <button style="height: 44px; min-width: 48px; color: #C4C8D0; text-align: center">coach</button>
+      <button style="height: 44px; min-width: 48px; color: #C4C8D0; text-align: right">you</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

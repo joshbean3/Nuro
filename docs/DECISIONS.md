@@ -1,0 +1,86 @@
+# Nuro: Decision Log
+
+Architecture decision records, newest last. Each entry is short: the context, the decision, and what we give up. Add an entry for any choice that is hard to reverse. Never edit an accepted entry; supersede it with a new one.
+
+Status values: Proposed, Accepted, Superseded by #N.
+
+---
+
+## 001. Expo managed workflow with a dev client and EAS
+- **Status:** Accepted, 2026-12-02
+- **Context:** Solo builder, iOS first, needs native modules (Skia, SQLite, haptics, notifications, Live Activities, RevenueCat).
+- **Decision:** Expo (React Native + TypeScript) with Expo Router, continuous native generation (no committed `ios/` folder), a custom dev client, and EAS Build / Submit / Update.
+- **Trade-off:** Some native features (Live Activities, widgets) need config plugins or `@bacons/apple-targets`. Accepted, since Expo Go is never used.
+
+## 002. Single app repo, not a monorepo
+- **Status:** Accepted, 2026-12-02
+- **Context:** One app, one server function (P2), one builder.
+- **Decision:** One Expo project at the repo root. A `supabase/` folder is added when sync is built.
+- **Trade-off:** If a web app or shared packages appear later, we migrate to a workspace. Cheap to do then; costly to maintain now.
+
+## 003. Local-first SQLite with Drizzle ORM
+- **Status:** Accepted, 2026-12-02
+- **Context:** Today must render offline and instantly. Journals must stay on device.
+- **Decision:** `expo-sqlite` as the database, Drizzle ORM for typed schema, migrations and live queries. Tests run the same schema on `better-sqlite3` in memory.
+- **Trade-off:** Drizzle's Expo driver is younger than raw SQL. Fallback: raw SQL migrations with a version table (ENGINEERING_PLAN §9).
+
+## 004. Derived state is computed, not stored
+- **Status:** Accepted, 2026-12-02
+- **Context:** Weekly targets, repair rules, map decay and thresholds are design choices we will A/B test and change.
+- **Decision:** Store raw facts (logs, checks, proposals, approvals). Compute weekly progress, weeks on target, glow and unlocks with pure functions in `src/domain`. Cache only where performance requires it, and make every cache rebuildable.
+- **Trade-off:** More compute at read time. Data volumes are tiny (a few reps a day), so this is fine.
+
+## 005. Pure domain layer, lint-enforced
+- **Status:** Accepted, 2026-12-02
+- **Context:** The rules are the product's promises (no resets, fair repair). They must be correct and easy to test.
+- **Decision:** `src/domain/**` may not import React, React Native or Expo. Enforced by ESLint. Target ~100% branch coverage.
+- **Trade-off:** Some adapter code in features. Worth it.
+
+## 006. Local calendar dates and Monday weeks
+- **Status:** Accepted, 2026-12-02
+- **Context:** Week boundaries, DST and travel are the most likely source of user-visible unfairness ("I did it, why didn't it count?").
+- **Decision:** Each log stores `local_date` (`YYYY-MM-DD`), `tz` (IANA) and `logged_at` (UTC). Weeks are Monday to Sunday by `local_date`. All date math goes through `src/domain/time` with an injected clock. `date-fns` for arithmetic.
+- **Trade-off:** A user who crosses time zones can see a "long" or "short" day. We accept that and never double-count or drop a rep.
+
+## 007. Styling with tokens and StyleSheet
+- **Status:** Accepted, 2026-12-02
+- **Context:** One visual system (FRAMEWORK §12), dark first, light later, Dynamic Type required.
+- **Decision:** `src/theme/tokens.ts` plus a `useTheme()` hook and React Native `StyleSheet`. No raw colors or font sizes outside `theme/` (lint rule). Revisit a styling library (Unistyles) only if theming gets painful.
+- **Trade-off:** A little boilerplate. No dependency risk.
+
+## 008. Science claims enforced in code
+- **Status:** Accepted, 2026-12-02
+- **Context:** CLAUDE.md science rules are non-negotiable and the main legal and App Review risk.
+- **Decision:** `data/studies.json` is validated with zod in CI. Citations render only via `<StudyBadge id>`, which throws in production for unknown or `verify: true` IDs and auto-tags animal studies. Displayed numbers come from the study's `number` field. `scripts/check-copy.ts` scans copy for banned words, em dashes, disease words and unsourced percentages.
+- **Trade-off:** Copy authors (including Claude) must go through `src/copy` and the badge. That is the point.
+
+## 009. Rules-based coach first, LLM later
+- **Status:** Accepted, 2026-12-02 (mirrors FRAMEWORK v0.2 §8)
+- **Context:** The coach is a core promise, but LLM cost, latency and safety are risks before product-market fit.
+- **Decision:** v1 coach proposals come from `src/domain/coach` (ramp rule, rescue triggers) with reviewed copy templates. The P2 LLM only rephrases and asks one follow-up, via a single server proxy. Proposal logic stays deterministic.
+- **Trade-off:** Less personal voice at launch.
+
+## 010. Sync deferred until after the TestFlight checkpoint
+- **Status:** Accepted, 2026-12-02
+- **Context:** Supabase sync adds auth, conflict handling and privacy work before we know the loop works.
+- **Decision:** No backend until after M4. Data export and "delete all data" exist locally from M4. Supabase auth and sync of non-journal data come after M4, before public launch.
+- **Trade-off:** Testers who reinstall lose data. Acceptable for a 2-week test; warn them.
+
+## 011. pnpm with a hoisted node linker
+- **Status:** Accepted, 2026-12-02
+- **Decision:** pnpm, with `node-linker=hoisted` in `.npmrc` for React Native compatibility. Lockfile committed. Node version pinned in `.nvmrc`.
+
+## 012. Testing stack
+- **Status:** Accepted, 2026-12-02
+- **Decision:** Jest (`jest-expo`) for domain, data and component tests; React Native Testing Library for components; Maestro for end-to-end flows. See ENGINEERING_PLAN §4b for coverage targets.
+
+## 013. Crash and analytics vendors
+- **Status:** Accepted, 2026-12-02
+- **Decision:** Sentry for crashes from M1. PostHog for product analytics from M2. A `beforeSend` scrubber removes journal text, saved-item text, card answers and names. The scrubber is tested.
+- **Trade-off:** Two vendors. Both have generous free tiers and Expo support.
+
+## 014. Design reference screenshots live outside the repo
+- **Status:** Accepted, 2026-12-02
+- **Context:** About 470 MB of reference screenshots (Oura, Open, TIDE, pillowtalk, Fabulous, Life Reset) made git unusably slow, especially from an iCloud-synced folder.
+- **Decision:** The repo holds only the Nuro concept boards (`design/concepts/`). Reference screenshots stay outside git, in the original Desktop folder. Findings from them are summarized in `docs/PRODUCT_BRIEF.md` Section 6.
+- **Trade-off:** The references aren't versioned or available on other machines. Acceptable: they are third-party screenshots for inspiration, not project source.

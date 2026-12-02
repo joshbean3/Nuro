@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nuro — Dendrite and Thread combined</title>
+</head>
+<body>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;500&display=swap">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+</style>
+
+<div style="width: 860px; height: 904px; box-sizing: border-box; padding: 30px; display: flex; gap: 20px; background: #E9E7E2; font-family: 'Instrument Sans', system-ui, sans-serif; color: #EDE6D8">
+
+  <!-- Onboarding: pick focus areas -->
+  <div style="width: 390px; height: 844px; border-radius: 44px; overflow: hidden; position: relative; background: linear-gradient(180deg, #1A2230 0%, #222A39 60%, #2A2C3A 100%)">
+    <div aria-hidden="true" style="position: absolute; left: 60px; top: 430px; width: 270px; height: 270px; border-radius: 50%; background: #E8A77C; filter: blur(110px); opacity: 0.2"></div>
+    <div style="position: relative; height: 844px; box-sizing: border-box; padding: 64px 28px 36px; display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #C4C8D0"><span>BUILD YOUR PLAN</span><span>9 / 16</span></div>
+      <div style="margin-top: 12px; font-size: 28px; line-height: 1.16; letter-spacing: -0.01em">Pick two or three branches to grow.</div>
+      <div style="margin-top: 30px; position: relative; width: 334px; height: 392px">
+        <svg aria-hidden="true" width="334" height="392" viewBox="0 0 334 392" fill="none" stroke="#EDE6D8" stroke-linecap="round" style="position: absolute; left: 0; top: 0; overflow: visible">
+          <path d="M167 384 C164 352, 170 322, 167 292" stroke-width="2.2"/>
+          <path d="M167 300 C130 292, 72 282, 30 238" stroke-width="1.3"/>
+          <path d="M167 292 C160 222, 132 152, 123 60" stroke-width="1.3"/>
+          <path d="M167 292 C185 222, 230 152, 249 72" stroke-width="1.3"/>
+          <path d="M167 300 C210 294, 268 286, 308 242" stroke-width="1.3"/>
+          <path d="M167 292 C142 242, 92 212, 64 130" stroke="#E8A77C" stroke-width="2.2"/>
+          <path d="M167 292 C172 212, 180 122, 189 42" stroke="#E8A77C" stroke-width="2.2"/>
+          <path d="M167 292 C200 252, 270 222, 295 142" stroke="#E8A77C" stroke-width="2.2"/>
+          <path d="M104 196 C92 192, 84 198, 76 192" stroke="#E8A77C" stroke-width="1.2"/>
+          <path d="M226 226 C238 228, 246 220, 254 224" stroke="#E8A77C" stroke-width="1.2"/>
+          <circle cx="30" cy="236" r="5" fill="#222A39" stroke-width="1.3"/>
+          <circle cx="123" cy="58" r="5" fill="#222A39" stroke-width="1.3"/>
+          <circle cx="249" cy="70" r="5" fill="#222A39" stroke-width="1.3"/>
+          <circle cx="308" cy="240" r="5" fill="#222A39" stroke-width="1.3"/>
+          <circle cx="64" cy="128" r="7" fill="#E8A77C" stroke="none"/>
+          <circle cx="189" cy="40" r="7" fill="#E8A77C" stroke="none"/>
+          <circle cx="295" cy="140" r="7" fill="#E8A77C" stroke="none"/>
+          <path d="M168 20 C150 22, 152 60, 190 60 C226 58, 226 20, 186 18 C176 18, 170 20, 164 24" stroke-width="0.9" stroke-opacity="0.5"/>
+          <path d="M84 388 C130 383, 210 392, 256 386" stroke-width="1.1" stroke-opacity="0.5"/>
+        </svg>
+        <button style="position: absolute; left: 0; top: 186px; width: 64px; height: 44px; font-size: 15px; padding-bottom: 20px">Sleep</button>
+        <button style="position: absolute; left: 30px; top: 78px; width: 68px; height: 44px; font-size: 15px; padding-bottom: 20px; text-align: center; color: #E8A77C">Move</button>
+        <button style="position: absolute; left: 90px; top: 8px; width: 66px; height: 44px; font-size: 15px; padding-bottom: 20px; text-align: center">Learn</button>
+        <button style="position: absolute; left: 157px; top: -26px; width: 64px; height: 44px; font-size: 15px; padding-bottom: 20px; text-align: center; color: #E8A77C">Read</button>
+        <button style="position: absolute; left: 218px; top: 20px; width: 64px; height: 44px; font-size: 15px; padding-bottom: 20px; text-align: center">Write</button>
+        <button style="position: absolute; left: 256px; top: 90px; width: 78px; height: 44px; font-size: 15px; padding-bottom: 20px; text-align: center; color: #E8A77C">Stillness</button>
+        <button style="position: absolute; left: 264px; top: 190px; width: 70px; height: 44px; font-size: 15px; padding-bottom: 20px; text-align: right">Connect</button>
+        <div style="position: absolute; left: 188px; top: 318px; width: 130px; font-family: 'Caveat', cursive; font-size: 20px; line-height: 1.1; color: #C4C8D0; transform: rotate(-2deg)">three is plenty to start.</div>
+      </div>
+      <div style="margin-top: 22px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #E8A77C">READ</div>
+        <div style="margin-top: 6px; font-size: 16px; line-height: 1.35">Deep reading is practice for sustained attention.</div>
+        <button style="margin-top: 10px; height: 44px; display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #C4C8D0">
+          <span style="border: 1px solid rgba(237,230,216,0.45); border-radius: 12px; padding: 5px 10px">STUDY &middot; META-ANALYSIS &middot; 54 STUDIES &middot; 2018</span>
+        </button>
+      </div>
+      <div style="flex-grow: 1"></div>
+      <button style="height: 56px; display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 17px">Continue</span>
+        <svg aria-hidden="true" width="210" height="22" viewBox="0 0 210 22" fill="none" stroke="#EDE6D8" stroke-width="1.4" stroke-linecap="round"><path d="M2 12 C46 6, 128 17, 204 10 M191 3 L205 10 L192 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Home: today -->
+  <div style="width: 390px; height: 844px; border-radius: 44px; overflow: hidden; position: relative; background: linear-gradient(180deg, #1A2230 0%, #222A39 60%, #2A2C3A 100%)">
+    <div aria-hidden="true" style="position: absolute; left: 75px; top: 520px; width: 240px; height: 240px; border-radius: 50%; background: #E8A77C; filter: blur(100px); opacity: 0.22"></div>
+    <svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" fill="none" stroke="#EDE6D8" stroke-linecap="round" style="position: absolute; left: 0; top: 0">
+      <path d="M195 618 C192 595, 198 570, 195 540" stroke-width="2.4"/>
+      <path d="M195 548 C170 520, 120 510, 72 472" stroke-width="1.5"/>
+      <path d="M195 522 C185 452, 130 402, 96 332" stroke-width="1.5"/>
+      <path d="M199 442 C228 420, 276 410, 300 374" stroke-width="1.5"/>
+      <path d="M195 562 C240 550, 290 542, 322 508" stroke-width="1.5"/>
+      <path d="M322 508 C330 500, 334 492, 340 486 M322 508 C332 509, 342 508, 350 506 M322 508 C330 516, 334 522, 338 528" stroke-width="1.1"/>
+      <path d="M195 582 C160 586, 110 582, 76 596" stroke-width="1.2"/>
+      <path d="M195 540 C200 460, 188 380, 205 300 C215 270, 180 262, 186 284 C190 300, 222 290, 214 262 C210 244, 204 236, 200 224" stroke="#E8A77C" stroke-width="2.2"/>
+      <circle cx="72" cy="470" r="6" fill="#EDE6D8" stroke="none"/>
+      <circle cx="96" cy="330" r="6" fill="#222A39" stroke-width="1.4"/>
+      <circle cx="300" cy="372" r="6" fill="#222A39" stroke-width="1.4"/>
+      <circle cx="340" cy="485" r="3" fill="#EDE6D8" stroke="none"/>
+      <circle cx="351" cy="506" r="3" fill="#EDE6D8" stroke="none"/>
+      <circle cx="338" cy="529" r="3" fill="#EDE6D8" stroke="none"/>
+      <circle cx="76" cy="596" r="3.5" fill="#222A39" stroke-width="1.2"/>
+      <circle cx="200" cy="222" r="14" stroke="#E8A77C" stroke-opacity="0.5"/>
+      <circle cx="200" cy="222" r="7" fill="#E8A77C" stroke="none"/>
+      <path d="M173 641 C172 627, 183 617, 196 618 C209 617, 218 628, 217 640 C218 653, 208 662, 195 662 C183 663, 173 654, 174 638" stroke-width="1.5" fill="#2A3344"/>
+      <path d="M40 676 C120 671, 270 680, 350 674" stroke-width="1" stroke-opacity="0.45"/>
+    </svg>
+    <div style="position: absolute; left: 28px; top: 64px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #C4C8D0">WEDNESDAY &middot; WEEK 2</div>
+    <div style="position: absolute; left: 28px; top: 84px; font-size: 26px; letter-spacing: -0.01em">Six small things today.</div>
+
+    <div style="position: absolute; left: 224px; top: 186px; width: 150px">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #E8A77C">1 HARD THING &middot; NOW</div>
+      <div style="margin-top: 4px; font-size: 18px">Long read</div>
+      <div style="margin-top: 2px; font-size: 12px; color: #C4C8D0">30 min, one long piece</div>
+    </div>
+    <div style="position: absolute; left: 28px; top: 276px; width: 140px">
+      <div style="font-size: 15px">10 pages, on paper</div>
+      <div style="margin-top: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #C4C8D0">READ &middot; 3 OF 5</div>
+    </div>
+    <div style="position: absolute; left: 236px; top: 316px; width: 128px; text-align: right">
+      <div style="font-size: 15px">Sit still, 2 min</div>
+      <div style="margin-top: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #C4C8D0">STILLNESS &middot; 2 OF 5</div>
+    </div>
+    <div style="position: absolute; left: 28px; top: 416px; width: 180px">
+      <div style="font-size: 15px">Walk 10 min</div>
+      <div style="margin-top: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #C4C8D0">MOVE &middot; DONE &middot; 4 OF 5</div>
+    </div>
+    <div style="position: absolute; left: 216px; top: 440px; width: 150px; text-align: right">
+      <div style="font-size: 15px">3 things</div>
+      <div style="margin-top: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #C4C8D0">WATCH &middot; READ &middot; LISTEN</div>
+    </div>
+    <div style="position: absolute; left: 28px; top: 540px; width: 120px">
+      <div style="font-size: 15px">Review</div>
+      <div style="margin-top: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #C4C8D0">5 CARDS &middot; 3 MIN</div>
+    </div>
+    <div style="position: absolute; left: 175px; top: 627px; width: 40px; text-align: center; font-family: 'Caveat', cursive; font-size: 20px; line-height: 24px">you</div>
+    <div style="position: absolute; left: 236px; top: 604px; width: 130px; font-family: 'Caveat', cursive; font-size: 18px; line-height: 1.05; color: #C4C8D0; transform: rotate(-3deg)">of 5 = this week&rsquo;s target. no streaks.</div>
+
+    <div style="position: absolute; left: 28px; top: 688px; width: 190px; font-family: 'Caveat', cursive; font-size: 20px; line-height: 1.1; color: #C4C8D0; transform: rotate(-1.5deg)">under 10 minutes in here. the rest is out there.</div>
+    <button aria-label="Begin the long read" style="position: absolute; left: 310px; top: 686px; width: 56px; height: 56px; border-radius: 50%; background: #E8A77C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l12 7-12 7z" fill="#1A2230"/></svg></button>
+    <div style="position: absolute; left: 0; top: 756px; width: 390px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.12em; color: #C4C8D0">A MAP OF YOUR PRACTICE, NOT A SCAN OF YOUR BRAIN</div>
+
+    <div style="position: absolute; left: 28px; right: 28px; bottom: 14px; display: flex; justify-content: space-between; font-size: 14px">
+      <button style="height: 44px; min-width: 48px; position: relative">today
+        <svg aria-hidden="true" width="44" height="6" viewBox="0 0 44 6" fill="none" stroke="#E8A77C" stroke-width="1.6" stroke-linecap="round" style="position: absolute; left: -2px; top: 34px"><path d="M2 3 C12 1, 28 5, 42 2"/></svg>
+      </button>
+      <button style="height: 44px; min-width: 48px; color: #C4C8D0; text-align: center">review</button>
+      <button style="height: 44px; min-width: 48px; color: #C4C8D0; text-align: center">coach</button>
+      <button style="height: 44px; min-width: 48px; color: #C4C8D0; text-align: right">you</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
