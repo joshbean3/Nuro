@@ -197,7 +197,7 @@ Effort is in focused working sessions. Each milestone ends with a demo on a real
 
 ### M2: Core loop (2 to 3 sessions)
 - `domain/time` with an injected clock; `domain/habits`: weekly progress, on-target, auto-repair, earn back, lifetime reps, weeks on target. Exhaustive unit tests (DST, tz travel, week edges, mid-week habit creation, paused habits).
-- `data/`: Drizzle schema for `User`, `FocusArea`, `Habit`, `HabitLog`, `Unlock`; first migration; repositories with tests.
+- `data/`: SQL schema (DECISIONS 016) for `User`, `FocusArea`, `Habit`, `HabitLog`, `Unlock`; first migration; repositories with tests.
 - Today screen (Stem layout): habit rows with weekly dots, one-tap log with bud animation and haptic, undo, "Done for today" end state, empty state. Seed plan (3 habits) behind a dev switch in place of onboarding.
 - PostHog with the core events for this loop.
 - **Done when:** a user can log reps for a simulated 3 weeks (via clock injection in dev) and see correct weekly progress, repair and earn back; the Maestro core-loop flow passes.

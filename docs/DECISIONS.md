@@ -90,3 +90,15 @@ Status values: Proposed, Accepted, Superseded by #N.
 - **Context:** M0 scaffolded on Expo SDK 58. Some SDK 58 conventions differ from the original plan, and the newest ESLint (10) breaks `eslint-plugin-react`, which `eslint-config-expo` depends on.
 - **Decision:** Routes live in `src/app/` (the SDK 55+ default). Config stays in `app.json` until M4 needs environment variants. ESLint is pinned to `^9` until `eslint-plugin-react` supports 10. Router tests use the async `renderRouter` from `expo-router/testing-library` (RNTL 14+, Jest 30).
 - **Trade-off:** One major version behind on ESLint. Revisit when `eslint-plugin-react` lists ESLint 10 as a peer.
+
+## 016. Raw SQL repositories behind a small Db interface (supersedes 003)
+- **Status:** Accepted, 2026-12-02
+- **Context:** Drizzle's Expo migrations need a Babel inline-import plugin and generated migration bundles. Our schema is about eight small tables.
+- **Decision:** Repositories use plain SQL through a five-method `Db` interface (`src/data/db.ts`). On device it wraps `expo-sqlite`'s synchronous API; in tests it wraps `better-sqlite3` in memory with the same migrations. Migrations are an append-only array keyed by `PRAGMA user_version`. Writes call `notifyChange()`, and screens re-query through `useDbVersion()`.
+- **Trade-off:** No generated types for rows; each repository maps rows by hand and is covered by tests.
+
+## 017. Weekly rule interpretations
+- **Status:** Accepted, 2026-12-02
+- **Context:** FRAMEWORK §6b leaves edge cases open.
+- **Decision:** One rep per habit per local day counts. A habit created mid-week has its target capped at the days remaining. Paused and archived days are removed from the target; a week where every habit is paused neither extends nor breaks the run. Auto-repair applies only once a week has ended. Earn back needs 3 reps across any habits on Monday to Wednesday of the following week.
+- **Trade-off:** Earn back counts reps across habits rather than per habit, which is more forgiving. Revisit with TestFlight data.

@@ -74,6 +74,9 @@
     "collectCoverageFrom": [
       "src/**/*.{ts,tsx}",
       "!src/app/**"
+    ],
+    "setupFiles": [
+      "<rootDir>/jest.setup.ts"
     ]
   },
   "packageManager": "pnpm@10.15.0"

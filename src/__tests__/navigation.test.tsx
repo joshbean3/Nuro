@@ -5,7 +5,7 @@ describe('navigation shell', () => {
     await renderRouter('./src/app', { initialUrl: '/' });
 
     expect(screen).toHavePathname('/today');
-    expect(screen.getByRole('header', { name: 'Today' })).toBeTruthy();
+    expect(screen.getByText('Nothing planned yet.')).toBeTruthy();
   });
 
   it('shows the four tabs from FRAMEWORK §4b', async () => {

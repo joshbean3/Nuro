@@ -4,10 +4,13 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { setDbOpener } from '@/data/db';
+import { openDeviceDb } from '@/data/openDevice';
 import { fontAssets } from '@/theme/fonts';
 import { color } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
+setDbOpener(() => openDeviceDb());
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
