@@ -34,7 +34,7 @@ const problems: string[] = [];
 for (const file of walk(SRC)) {
   const lines = readFileSync(file, 'utf8').split('\n');
   lines.forEach((line, i) => {
-    if (line.includes(ALLOW) || /^\s*(import|export \* from|\/\/|\*)/.test(line)) return;
+    if (line.includes(ALLOW) || /^\s*(import|export \* from|\/\/|\/\*|\*)/.test(line)) return;
     for (const m of line.matchAll(STRING)) {
       const text = m[2] ?? m[3] ?? '';
       if (!/[a-z]/i.test(text)) continue;

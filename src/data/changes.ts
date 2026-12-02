@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 
 /**
  * Change notification for local data. Repositories call `notifyChange()` after writes;
@@ -23,4 +23,14 @@ export function useDbVersion(): number {
     () => version,
     () => version,
   );
+}
+
+/**
+ * Run a synchronous local query and re-run it whenever local data changes.
+ * The query reads SQLite directly, so its only real dependency is the change version.
+ */
+export function useDbQuery<T>(query: () => T): T {
+  const v = useDbVersion();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run on data version only
+  return useMemo(() => query(), [v]);
 }

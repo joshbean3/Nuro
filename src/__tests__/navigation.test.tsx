@@ -1,16 +1,22 @@
 import { renderRouter, screen } from 'expo-router/testing-library';
 
-describe('navigation shell', () => {
-  it('sends a fresh launch to the Today tab', async () => {
-    await renderRouter('./src/app', { initialUrl: '/' });
+import { setDbForTests } from '@/data/db';
+import { habitsRepo } from '@/data/habits';
+import { openTestDb } from '@/data/testDb';
 
-    expect(screen).toHavePathname('/today');
-    expect(screen.getByText('Nothing planned yet.')).toBeTruthy();
+beforeEach(() => setDbForTests(openTestDb()));
+
+describe('entry gate and navigation shell', () => {
+  it('sends a brand new user to onboarding', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen).toHavePathname('/onboarding/promise');
+    expect(screen.getByText('Practice changes your brain.')).toBeTruthy();
   });
 
-  it('shows the four tabs from FRAMEWORK §4b', async () => {
-    await renderRouter('./src/app', { initialUrl: '/today' });
-
+  it('sends a user with a plan to Today, with four tabs', async () => {
+    habitsRepo.create({ area: 'read', title: '10 pages', weeklyTarget: 4 }, '2024-01-01');
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen).toHavePathname('/today');
     for (const label of ['today', 'practice', 'library', 'you']) {
       expect(screen.getByText(label)).toBeTruthy();
     }

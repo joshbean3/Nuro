@@ -77,7 +77,10 @@
     ],
     "setupFiles": [
       "<rootDir>/jest.setup.ts"
-    ]
+    ],
+    "moduleNameMapper": {
+      "^react-native-reanimated/mock$": "<rootDir>/test/reanimatedMock.js"
+    }
   },
   "packageManager": "pnpm@10.15.0"
 }

@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
-  useReducedMotion,
   useSharedValue,
   withSequence,
   withSpring,
@@ -12,6 +11,7 @@ import Animated, {
 import { areaLabel, todayCopy } from '@/copy/today';
 import { color, motion, space } from '@/theme/tokens';
 import { Text } from '@/ui/Text';
+import { useReduceMotion } from '@/ui/useReduceMotion';
 
 import type { TodayHabit } from './useToday';
 
@@ -20,7 +20,7 @@ type Props = { item: TodayHabit; isNext: boolean; onPress: () => void };
 /** One branch on the Today stem: node, practice, weekly buds (FRAMEWORK §12 Stem layout). */
 export function HabitRow({ item, isNext, onPress }: Props) {
   const { habit, week, loggedToday } = item;
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReduceMotion();
   const scale = useSharedValue(1);
 
   useEffect(() => {

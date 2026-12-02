@@ -9,6 +9,8 @@ export interface Settings {
   reminderEnabled: boolean;
   /** "HH:MM", local time. */
   reminderTime: string;
+  /** Dev-only entitlement until RevenueCat is wired (M9). */
+  plusDev: boolean;
 }
 
 const DEFAULTS: Settings = {
@@ -17,6 +19,7 @@ const DEFAULTS: Settings = {
   onboardingDone: false,
   reminderEnabled: false,
   reminderTime: '07:30',
+  plusDev: false,
 };
 
 export const settingsRepo = {
