@@ -1,8 +1,13 @@
+import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { coachCopy, rescueCopy } from '@/copy/coach';
 import { starterPlan, todayCopy } from '@/copy/today';
+import { coachRepo } from '@/data/coach';
 import { habitsRepo, logsRepo } from '@/data/habits';
 import { DEFAULT_WEEKLY_TARGET } from '@/domain/habits';
+import { addDays } from '@/domain/time';
+import { useCoach } from '@/features/coach/useCoach';
 import { appClock } from '@/services/clock';
 import { haptic } from '@/services/haptics';
 import { color, space } from '@/theme/tokens';
@@ -11,12 +16,20 @@ import { Card } from '@/ui/Card';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 
+import { ExtraRow } from './ExtraRow';
 import { HabitRow } from './HabitRow';
-import { useToday, type TodayHabit } from './useToday';
+import { useToday, type TodayExtra, type TodayHabit } from './useToday';
+
+const EXTRA_ROUTE = { things: '/library', review: '/review' } as const;
+const EXTRA_LABEL = { things: 'Watch · Read · Listen', review: 'Recall' } as const;
 
 export function TodayScreen() {
   const t = useToday();
+  const coach = useCoach();
   const next = t.items.find((i) => !i.settled);
+  const nextExtra: TodayExtra | undefined = next ? undefined : t.extras.find((e) => !e.settled);
+  const rescue = coach.rescue[0];
+  const openExtra = (e: TodayExtra) => router.push(EXTRA_ROUTE[e.key]);
 
   const toggle = (item: TodayHabit) => {
     if (item.loggedToday) {
@@ -57,6 +70,8 @@ export function TodayScreen() {
       footer={
         next ? (
           <Button label={todayCopy.logNext(next.habit.title)} onPress={() => toggle(next)} />
+        ) : nextExtra ? (
+          <Button label={`Open: ${nextExtra.title}`} onPress={() => openExtra(nextExtra)} />
         ) : (
           <View style={styles.done}>
             <Text variant="headline" color="accentGlow">
@@ -73,6 +88,48 @@ export function TodayScreen() {
         {t.remaining > 0 ? todayCopy.remaining(t.remaining) : todayCopy.doneTitle}
       </Text>
 
+      {coach.formDue ? (
+        <Card>
+          <Text variant="headline">{coachCopy.cardTitle}</Text>
+          <Text color="textMuted">{coachCopy.cardBody}</Text>
+          <Button label={coachCopy.cardCta} onPress={() => router.push('/coach')} />
+        </Card>
+      ) : null}
+
+      {rescue ? (
+        <Card>
+          <Text variant="headline">{rescueCopy.title(rescue.title)}</Text>
+          <Text color="textMuted">{rescueCopy.body}</Text>
+          <Button
+            kind="secondary"
+            label={rescueCopy.shrink}
+            onPress={() => {
+              habitsRepo.update(rescue.id, { weeklyTarget: Math.max(1, rescue.weeklyTarget - 1) });
+              coachRepo.dismissRescue(rescue.id, addDays(t.date, 6));
+              haptic('repairApplied');
+            }}
+          />
+          <Button
+            kind="secondary"
+            label={rescueCopy.anchor}
+            onPress={() => router.push({ pathname: '/habit/[id]', params: { id: rescue.id } })}
+          />
+          <Button
+            kind="ghost"
+            label={rescueCopy.pause}
+            onPress={() => {
+              habitsRepo.update(rescue.id, { pausedFrom: t.date, pausedUntil: addDays(t.date, 6) });
+              haptic('repairApplied');
+            }}
+          />
+          <Button
+            kind="ghost"
+            label={rescueCopy.dismiss}
+            onPress={() => coachRepo.dismissRescue(rescue.id, addDays(t.date, 6))}
+          />
+        </Card>
+      ) : null}
+
       {t.summary.earnBackOpen && t.summary.earnBackOpen.repsNeeded > 0 ? (
         <Card>
           <Text color="textMuted">{todayCopy.earnBack(t.summary.earnBackOpen.repsNeeded)}</Text>
@@ -87,6 +144,15 @@ export function TodayScreen() {
             item={item}
             isNext={item === next}
             onPress={() => toggle(item)}
+          />
+        ))}
+        {t.extras.map((e) => (
+          <ExtraRow
+            key={e.key}
+            extra={e}
+            label={EXTRA_LABEL[e.key]}
+            isNext={e === nextExtra}
+            onPress={() => openExtra(e)}
           />
         ))}
       </View>

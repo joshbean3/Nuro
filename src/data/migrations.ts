@@ -77,6 +77,38 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       );
     `,
   },
+  {
+    version: 3,
+    sql: `
+      CREATE TABLE srbai_checks (
+        id TEXT PRIMARY KEY,
+        habit_id TEXT NOT NULL REFERENCES habits(id) ON DELETE CASCADE,
+        local_date TEXT NOT NULL,
+        a1 INTEGER NOT NULL, a2 INTEGER NOT NULL, a3 INTEGER NOT NULL, a4 INTEGER NOT NULL,
+        mean REAL NOT NULL
+      );
+      CREATE TABLE coach_checks (
+        id TEXT PRIMARY KEY,
+        local_date TEXT NOT NULL,
+        answers TEXT NOT NULL
+      );
+      CREATE TABLE proposals (
+        id TEXT PRIMARY KEY,
+        check_id TEXT NOT NULL,
+        habit_id TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        change_json TEXT NOT NULL,
+        reason TEXT NOT NULL,
+        study_ids TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pending',
+        decided_on TEXT
+      );
+      CREATE TABLE rescue_dismissals (
+        habit_id TEXT PRIMARY KEY,
+        until TEXT NOT NULL
+      );
+    `,
+  },
 ];
 
 export function migrate(d: Db): number {

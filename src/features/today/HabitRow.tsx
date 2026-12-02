@@ -8,6 +8,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { rescueCopy } from '@/copy/coach';
 import { areaLabel, todayCopy } from '@/copy/today';
 import { color, motion, space } from '@/theme/tokens';
 import { Text } from '@/ui/Text';
@@ -31,7 +32,13 @@ export function HabitRow({ item, isNext, onPress }: Props) {
   }, [loggedToday, reduceMotion, scale]);
 
   const nodeStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
-  const status = loggedToday ? todayCopy.doneToday : week.met ? todayCopy.weekMet : null;
+  const status = item.backAtIt
+    ? rescueCopy.backAtIt
+    : loggedToday
+      ? todayCopy.doneToday
+      : week.met
+        ? todayCopy.weekMet
+        : null;
 
   return (
     <Pressable
