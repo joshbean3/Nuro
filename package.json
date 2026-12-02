@@ -3,21 +3,40 @@
   "version": "0.1.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/caveat": "^0.4.2",
+    "@expo-google-fonts/instrument-sans": "^0.4.2",
+    "@expo-google-fonts/jetbrains-mono": "^0.4.1",
+    "@shopify/react-native-skia": "2.14.0",
     "expo": "~58.1.0",
     "expo-constants": "~58.0.16",
     "expo-dev-client": "~58.0.22",
+    "expo-file-system": "~58.0.15",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
     "expo-linking": "~58.0.17",
+    "expo-notifications": "~58.1.10",
     "expo-router": "~58.0.33",
+    "expo-sharing": "~58.0.24",
+    "expo-splash-screen": "~58.0.15",
+    "expo-sqlite": "~58.0.18",
     "expo-status-bar": "~58.0.5",
     "react": "19.3.0",
     "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-screens": "~4.30.1"
+    "react-native-screens": "~4.30.1",
+    "react-native-worklets": "0.13.0",
+    "ts-fsrs": "^6.0.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@testing-library/react-native": "^14.1.1",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/jest": "30.0.0",
+    "@types/node": "^22.20.7",
     "@types/react": "~19.3.0",
+    "better-sqlite3": "^13.2.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "eslint-config-prettier": "^10.1.9",
@@ -25,6 +44,7 @@
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
     "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -36,7 +56,9 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "format:check": "prettier --check .",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm validate:studies && pnpm check:copy && pnpm test",
+    "validate:studies": "tsx scripts/validate-studies.ts",
+    "check:copy": "tsx scripts/check-copy.ts"
   },
   "private": true,
   "engines": {

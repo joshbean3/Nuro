@@ -34,5 +34,11 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+      - name: Study library
+        run: pnpm validate:studies
+
+      - name: Copy rules
+        run: pnpm check:copy
+
       - name: Test
         run: pnpm test --ci --coverage

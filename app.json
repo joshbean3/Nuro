@@ -11,7 +11,14 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.joshbean3.nuro"
     },
-    "plugins": ["expo-router", "expo-status-bar"],
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-sqlite",
+      "expo-font",
+      "expo-sharing",
+      "expo-splash-screen"
+    ],
     "experiments": {
       "typedRoutes": true
     }
